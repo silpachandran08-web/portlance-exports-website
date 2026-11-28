@@ -10,6 +10,10 @@ No build step, no server code.
   plant, fruit, harvest, sun-drying / curing, packing into the container. Linked from the main
   site's header ("From seed") and hero; its "← Home" link returns to the main page.
 
+## Light / dark theme
+Both pages have a Light / Dark switch in the header (remembered per visitor in the browser).
+Light is the default. Dark recolours the page and dims the 3D scenes into a night studio.
+
 ## How the page works
 - **Hero:** a true-scale, slow-motion rain of whole black peppercorns and 7-8 mm green cardamom pods
   falling onto a glass floor (reflections, contact shadows). Each piece bounces a few times, slides and

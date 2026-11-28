@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portlanceexports.com/">
 <meta name="theme-color" content="#F6F5F0">
+<script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","name":"Portlance Exports","url":"https://portlanceexports.com/","email":"mishalms596@gmail.com"},
@@ -29,8 +30,22 @@
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; /* labels and spec values: same clean sans, set small */
   --gut:max(24px,6vw);
+  --bg-rgb:247,246,242; --panel-rgb:251,250,247; --ink-rgb:30,42,36; --stone-rgb:231,228,218;
+  --foot-bg:#16201B; --foot-fg:#c9d2cb;
   color-scheme:light;
 }
+/* dark theme: same layout, near-black ground, brighter accents for contrast */
+:root[data-theme="dark"]{
+  --chalk:#0F0E0C; --panel:#171612; --stone:#1C1B17; --ink:#EEE8DC; --ink-2:#ABA493; --mist:#7D776A;
+  --cardamom:#8FBF5E; --pepper:#D59A6A; --saffron:#C9A062; --line:#2C2A24;
+  --bg-rgb:15,14,12; --panel-rgb:23,22,18; --ink-rgb:238,232,220; --stone-rgb:28,27,23;
+  --foot-bg:#070706; --foot-fg:#9D968A; color-scheme:dark;
+}
+#theme{font:500 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);background:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+#theme:hover{color:var(--ink);border-color:var(--ink-2)}
+@media (max-width:760px){#theme span{display:none}#theme{padding:9px}header nav{gap:10px}}
+#theme i{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--chalk);color:var(--ink);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
@@ -40,12 +55,12 @@ a{color:inherit}
 
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
 #scene.ready{opacity:1}
-.scrim{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(247,246,242,.9) 0,rgba(247,246,242,0) 14%)}
+.scrim{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(var(--bg-rgb),.9) 0,rgba(var(--bg-rgb),0) 14%)}
 #progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:30;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
 .copy>*{transition:opacity .8s cubic-bezier(.2,.7,0,1),transform .8s cubic-bezier(.2,.7,0,1)}
 .copy:not(.in)>*{opacity:0;transform:translateY(14px)}
 .copy>:nth-child(2){transition-delay:.06s}.copy>:nth-child(3){transition-delay:.12s}.copy>:nth-child(4){transition-delay:.18s}.copy>:nth-child(5){transition-delay:.24s}
-#inspect{position:fixed;right:max(20px,3vw);bottom:max(24px,4vh);z-index:15;width:min(300px,calc(100vw - 32px));padding:18px 20px;border-radius:16px;background:rgba(251,250,247,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #E8E4DA;box-shadow:0 20px 50px -24px rgba(22,32,27,.3);transition:opacity .5s,transform .5s}
+#inspect{position:fixed;right:max(20px,3vw);bottom:max(24px,4vh);z-index:15;width:min(300px,calc(100vw - 32px));padding:18px 20px;border-radius:16px;background:rgba(var(--panel-rgb),.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 20px 50px -24px rgba(22,32,27,.3);transition:opacity .5s,transform .5s}
 #inspect.off{opacity:0;transform:translateY(10px);pointer-events:none}
 #inspect small{display:block;font:600 .64rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 #inspect b{display:block;font:600 1.05rem/1.3 var(--display);margin:8px 0 6px;color:var(--ink)}
@@ -71,8 +86,8 @@ header nav a.cta{color:var(--chalk);background:var(--ink);padding:12px 16px;bord
 
 .stage{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:120px var(--gut) 80px}
 .copy{max-width:34rem;transition:opacity .9s ease,transform .9s ease;position:relative;padding:34px 36px;border-radius:22px;
-  background:rgba(251,250,247,.86);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
-  border:1px solid #E8E4DA;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 24px 60px -24px rgba(30,42,36,.22)} /* frosted panel: text always sits on a calm surface */
+  background:rgba(var(--panel-rgb),.86);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
+  border:1px solid var(--line);box-shadow:0 1px 0 rgba(var(--panel-rgb),.6) inset,0 24px 60px -24px rgba(30,42,36,.22)} /* frosted panel: text always sits on a calm surface */
 .copy:not(.in){opacity:0;transform:translateY(22px)}
 .kicker{display:flex;align-items:center;gap:12px;font:500 .7rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);transition:color .4s}
 .kicker::after{content:"";width:40px;height:1px;background:var(--saffron)}
@@ -107,7 +122,7 @@ h1 em,h2 em{font-style:normal;color:var(--accent)}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 80px;align-items:end;margin-bottom:50px}
 .head p{color:var(--ink-2);max-width:34em}
 .bench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
-.viewer{background:linear-gradient(180deg,#fbfaf6,#ece9df);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.viewer{background:linear-gradient(180deg,var(--panel),var(--stone));border:1px solid var(--line);border-radius:20px;overflow:hidden}
 #spec{display:block;width:100%;height:380px}
 #spec:active{cursor:grabbing}
 .viewer figcaption{font:400 .72rem/1.5 var(--mono);color:var(--ink-2);padding:12px 18px;border-top:1px solid var(--line)}
@@ -133,12 +148,12 @@ h1 em,h2 em{font-style:normal;color:var(--accent)}
 form{display:grid;gap:24px;align-content:start}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 label{display:grid;gap:9px;font:500 .64rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-input,select,textarea{font:400 1rem/1.4 var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(30,42,36,.3);padding:8px 0 11px;border-radius:0}
+input,select,textarea{font:400 1rem/1.4 var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(var(--ink-rgb),.3);padding:8px 0 11px;border-radius:0}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 textarea{resize:vertical}
 form .btn{justify-self:start}
 footer .credit{flex-basis:100%;font-size:.62rem;letter-spacing:.02em;opacity:.75}footer .credit a{color:inherit}
-footer{position:relative;z-index:3;background:var(--ink);color:#c9d2cb;padding:26px var(--gut) calc(26px + env(safe-area-inset-bottom,0px));
+footer{position:relative;z-index:3;background:var(--foot-bg);color:var(--foot-fg);padding:26px var(--gut) calc(26px + env(safe-area-inset-bottom,0px));
   display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 .7rem/1.5 var(--mono);letter-spacing:.08em}
 
 @media (max-width:1000px){
@@ -149,15 +164,16 @@ footer{position:relative;z-index:3;background:var(--ink);color:#c9d2cb;padding:2
   .steps div:nth-child(3){border-left:0;padding-left:0}
 }
 @media (max-width:760px){
-  header{flex-wrap:wrap;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:linear-gradient(rgba(246,245,240,.96),rgba(246,245,240,.85) 75%,rgba(246,245,240,0))}
+  header{flex-wrap:wrap;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:linear-gradient(rgba(var(--bg-rgb),.96),rgba(var(--bg-rgb),.85) 75%,rgba(var(--bg-rgb),0))}
   .brand small{display:none}.brand b{font-size:1.25rem}
   header nav a.cta{padding:10px 12px;font-size:.64rem}
+  header{flex-wrap:nowrap}.brand b{font-size:1.05rem;white-space:nowrap}header nav a.cta{white-space:nowrap;padding:10px 10px;letter-spacing:.08em}
   #inspect{top:72px;bottom:auto;right:12px;width:min(230px,60vw);padding:12px 14px}#inspect p{display:none}
   #inspect.idle{opacity:0;pointer-events:none}
   .copy{padding:22px 20px}
   #top .copy .spec{display:none}
   #top .copy .actions{gap:10px;margin-top:18px}#top .copy .btn{padding:13px 14px;font-size:.66rem}
-  .scrim{background:linear-gradient(0deg,rgba(246,245,240,.97) 0,rgba(246,245,240,.88) 42%,rgba(246,245,240,0) 68%),linear-gradient(180deg,rgba(246,245,240,.8) 0,rgba(246,245,240,0) 18%)}
+  .scrim{background:linear-gradient(0deg,rgba(var(--bg-rgb),.97) 0,rgba(var(--bg-rgb),.88) 42%,rgba(var(--bg-rgb),0) 68%),linear-gradient(180deg,rgba(var(--bg-rgb),.8) 0,rgba(var(--bg-rgb),0) 18%)}
   .stage{align-items:flex-end;padding:150px 20px 8vh}
   h2{font-size:2.1rem}
   h1{font-size:2.3rem;margin:14px 0}
@@ -177,7 +193,7 @@ footer{position:relative;z-index:3;background:var(--ink);color:#c9d2cb;padding:2
 
 <header>
   <a class="brand" href="#top"><b>Portlance Exports</b><small>Export &amp; Import · Wholesale</small></a>
-  <nav><a href="journey.html">From seed</a><a href="#journey">Export</a><a href="#products">Specs</a><a href="#process">Process</a><a class="cta" href="#contact">Request a quote</a></nav>
+  <nav><button id="theme" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a href="journey.html">From seed</a><a href="#journey">Export</a><a href="#products">Specs</a><a href="#process">Process</a><a class="cta" href="#contact">Request a quote</a></nav>
 </header>
 <ol id="rail" aria-label="Sections"></ol>
 <div id="progress" aria-hidden="true"></div>
@@ -287,6 +303,12 @@ footer{position:relative;z-index:3;background:var(--ink);color:#c9d2cb;padding:2
 
 <script src="vendor/three.min.js"></script>
 <script>
+// light / dark switch, remembered per visitor
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const themeBtn = document.getElementById('theme');
+const paintThemeBtn = () => { themeBtn.setAttribute('aria-pressed', isDark()); themeBtn.querySelector('span').textContent = isDark() ? 'Light' : 'Dark'; themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme'); };
+themeBtn.addEventListener('click', () => { if (isDark()) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'dark'; try { localStorage.setItem('theme', isDark() ? 'dark' : 'light'); } catch (e) {} paintThemeBtn(); });
+paintThemeBtn();
 document.getElementById('yr').textContent = new Date().getFullYear();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => { document.getElementById('f-type').value = a.dataset.type; }));
@@ -474,13 +496,13 @@ async function init() {
   // showcase: a random falling piece (peppercorn or pod) is drawn toward the lens, turns, and returns to the rain.
   // While it is close, a high-detail copy stands in for its low-poly instance.
   const show = { phase: 'idle', t0: 0, wait: 3, dr: null, from: V(0, 0, 0), force: false }, _dir = V(0, 0, 0), _tgt = V(0, 0, 0);
-  let focusNow = 1, cardState = '';
+  let focusNow = 1, cardState = '', sceneReady = false; // clicks before the timeline exists are ignored
   const inspect = document.getElementById('inspect');
   const CARDS = {
     idle: '<small>Inspection</small><b>Tap the falling spices</b><p>Click or tap anywhere on the scene to pull a peppercorn or a cardamom pod in for a closer look.</p>',
     pod: '<small>Inspecting</small><b>Green cardamom</b><dl><dt>Grade</dt><dd>7–8 mm</dd><dt>Colour</dt><dd>Deep green</dd><dt>Moisture</dt><dd>≤ 10 %</dd><dt>Cured</dt><dd>45–50 °C</dd></dl>',
     pep: '<small>Inspecting</small><b>Black pepper, whole</b><dl><dt>Process</dt><dd>Sun-dried, cleaned</dd><dt>Grade</dt><dd>To your specification</dd><dt>Moisture</dt><dd>≤ 12 % typical</dd></dl>' };
-  addEventListener('click', e => { if (cur < .3 && show.phase === 'idle' && !(e.target instanceof Element && e.target.closest('a,button,input,select,textarea,label,.copy,#inspect,header'))) show.force = true; });
+  addEventListener('click', e => { if (sceneReady && cur < .3 && show.phase === 'idle' && !(e.target instanceof Element && e.target.closest('a,button,input,select,textarea,label,.copy,#inspect,header'))) show.force = true; });
 
   // ---------- port: container being stuffed (x-ray while loading), yard stacks ----------
   const PORT = V(60, 0, 0), CL = 6.06, CH = 2.59, CW = 2.44;
@@ -580,7 +602,7 @@ async function init() {
   function resize() { W = innerWidth; H = innerHeight; mobile = W < 760; R.setPixelRatio(Math.min(devicePixelRatio, QUALITY[qi][0])); R.setSize(W, H, false);
     const pr = R.getPixelRatio(); rt.setSize(W * pr, H * pr); post.uniforms.texel.value.set(1 / (W * pr), 1 / (H * pr)); post.uniforms.maxBlur.value = QUALITY[qi][1] * (mobile ? .6 : 1);
     camera.aspect = W / H; camera.fov = W < H ? 52 : 38; camera.updateProjectionMatrix(); }
-  addEventListener('resize', resize); resize(); read(); cur = target;
+  addEventListener('resize', resize); resize(); read(); cur = target; sceneReady = true;
 
   function update(t, time, dt) {
     const i = Math.min(Math.floor(t), K.length - 2), k = i === 0 ? ease(range(t, .42, .58)) : ease(clamp(t - i)), a = K[i], b = K[i + 1]; // glass → port is a quick cut, hidden by the fade below
@@ -593,8 +615,11 @@ async function init() {
     let s = 0; while (s < ATM.length - 2 && t > ATM[s + 1][0]) s++;
     const A = ATM[s], B = ATM[s + 1], q = clamp((t - A[0]) / (B[0] - A[0]));
     skyU.horizon.value.copy(cA.setHex(A[1])).lerp(cB.setHex(B[1]), q); skyU.top.value.copy(cA.setHex(A[2])).lerp(cB.setHex(B[2]), q);
+    if (isDark()) { skyU.horizon.value.multiplyScalar(.075); skyU.top.value.multiplyScalar(.04); } // dark theme: night studio
+    glass.material.color.setHex(isDark() ? 0x16150f : 0xf1f4f4);
     scene.fog.color.copy(skyU.horizon.value); scene.fog.density = lerp(A[6], B[6], q);
     sun.color.copy(cA.setHex(A[3])).lerp(cB.setHex(B[3]), q); sun.intensity = lerp(A[4], B[4], q); hemi.intensity = lerp(A[5], B[5], q);
+    if (isDark()) { sun.intensity *= .45; hemi.intensity *= .3; } // dark theme: lower light so floors don't glow against the dark page
     sun.target.position.copy(camLook); sun.position.copy(camLook).add(V(-4, 9, 5));
     post.uniforms.focus.value = d; post.uniforms.aperture.value = lerp(A[8], B[8], q);
     const ext = lerp(A[7], B[7], q); if (Math.abs(ext - extent) > .01) { extent = ext; Object.assign(sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: .5, far: ext * 6 + 14 }); sun.shadow.camera.updateProjectionMatrix(); }
