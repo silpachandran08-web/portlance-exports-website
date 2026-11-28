@@ -108,7 +108,7 @@ h1 em,h2 em{font-style:normal;color:var(--accent)}
 .head p{color:var(--ink-2);max-width:34em}
 .bench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
 .viewer{background:linear-gradient(180deg,#fbfaf6,#ece9df);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-#spec{display:block;width:100%;height:380px;touch-action:pan-y;cursor:grab}
+#spec{display:block;width:100%;height:380px}
 #spec:active{cursor:grabbing}
 .viewer figcaption{font:400 .72rem/1.5 var(--mono);color:var(--ink-2);padding:12px 18px;border-top:1px solid var(--line)}
 .cards{display:grid;gap:18px}
@@ -137,6 +137,7 @@ input,select,textarea{font:400 1rem/1.4 var(--body);color:var(--ink);background:
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 textarea{resize:vertical}
 form .btn{justify-self:start}
+footer .credit{flex-basis:100%;font-size:.62rem;letter-spacing:.02em;opacity:.75}footer .credit a{color:inherit}
 footer{position:relative;z-index:3;background:var(--ink);color:#c9d2cb;padding:26px var(--gut) calc(26px + env(safe-area-inset-bottom,0px));
   display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 .7rem/1.5 var(--mono);letter-spacing:.08em}
 
@@ -219,13 +220,13 @@ footer{position:relative;z-index:3;background:var(--ink);color:#c9d2cb;padding:2
 <section class="sheet" id="products">
   <div class="head">
     <div><div class="kicker">Products</div><h2>The spec bench</h2></div>
-    <p>Two products, each to a clear specification. Drag the specimens to inspect them against the millimetre ruler, then add either one to your enquiry.</p>
+    <p>Two products, each to a clear specification. Real specimens at true size on a millimetre ruler; try the sieve test, then add either one to your enquiry.</p>
   </div>
   <div class="bench">
     <figure class="viewer">
-      <canvas id="spec" role="img" aria-label="A whole black peppercorn and a green cardamom capsule lying on a millimetre ruler. The cardamom capsule is about 7.5 mm across."></canvas>
+      <canvas id="spec" role="img" aria-label="Photographs of a whole black peppercorn and a green cardamom capsule on a millimetre ruler. The cardamom capsule is about 7.5 mm across."></canvas>
       <div class="sieve" role="group" aria-label="Sieve test"><span>Sieve test</span><button data-sieve="6" aria-pressed="false">6 mm</button><button data-sieve="7" aria-pressed="false">7 mm</button><button data-sieve="8" aria-pressed="true">8 mm</button><output id="sieve-out">The 7.5 mm capsule passes through the 8 mm sieve.</output></div>
-      <figcaption>Drag to turn · ruler in millimetres · peppercorn about 4.5 mm · cardamom capsule 7.5 mm across. A 7–8 mm grade passes the 8 mm sieve and is retained on the 7 mm sieve.</figcaption>
+      <figcaption>Real photographed specimens · ruler in millimetres · peppercorn about 4.5 mm · cardamom capsule 7.5 mm across. A 7–8 mm grade passes the 8 mm sieve and is retained on the 7 mm sieve.</figcaption>
     </figure>
     <div class="cards">
       <article class="card" data-for="pepper">
@@ -280,7 +281,8 @@ footer{position:relative;z-index:3;background:var(--ink);color:#c9d2cb;padding:2
     </form>
   </div>
 </section>
-<footer><span>© <span id="yr"></span> Portlance Exports</span><span>Black pepper · Green cardamom · Export &amp; wholesale</span></footer>
+<footer><span>© <span id="yr"></span> Portlance Exports</span><span>Black pepper · Green cardamom · Export &amp; wholesale</span>
+  <small class="credit">Spice photographs: cardamom by <a href="https://commons.wikimedia.org/wiki/File:A_aesthetic_Cardamom.JPG">Thamizhpparithi Maari</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); peppercorns by <a href="https://commons.wikimedia.org/wiki/File:Piper_nigrum_Dried_fruits_with_and_without_pericarp_-_Penja_Cameroun.jpg">Didier Descouens</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), via Wikimedia Commons. Cut out and colour-adjusted; adapted images shared under the same licences.</small></footer>
 
 <script src="vendor/three.min.js"></script>
 <script>
@@ -381,41 +383,6 @@ async function init() {
     for (let i = 0; i < p.count; i++) { const k = p.getX(i).toFixed(4) + ',' + p.getY(i).toFixed(4) + ',' + p.getZ(i).toFixed(4); (map.get(k) || map.set(k, []).get(k)).push(i); }
     for (const ids of map.values()) if (ids.length > 1) { const s = V(0, 0, 0); ids.forEach(i => s.add(V(n.getX(i), n.getY(i), n.getZ(i)))); s.normalize(); ids.forEach(i => n.setXYZ(i, s.x, s.y, s.z)); }
     return g; }
-  // peppercorn: cellular (honeycomb) wrinkles like a dried black pepper berry — raised light-brown ridges around dark
-  // sunken cells, slightly irregular shape and a small pitted stalk scar. `rw` = ridge width (wider for low-poly rain copies).
-  const pepCells = (() => { const pts = [], N = 58, ga = Math.PI * (3 - Math.sqrt(5)); for (let i = 0; i < N; i++) { const y = 1 - (i + .5) / N * 2, r = Math.sqrt(1 - y * y), a = i * ga;
-      pts.push(V(Math.cos(a) * r + (hash(i, 1, 2) - .5) * .22, y + (hash(i, 3, 4) - .5) * .22, Math.sin(a) * r + (hash(i, 5, 6) - .5) * .22).normalize()); } return pts; })();
-  const SCAR = V(.35, .5, .79).normalize();
-  function peppercorn(ws, hs, rw = .085) { const g = new T.SphereGeometry(1, ws, hs), p = g.attributes.position, v = V(0, 0, 0), col = [], c = new T.Color();
-    const cellDark = new T.Color(0x1c120d), cellMid = new T.Color(0x3a271c), ridgeC = new T.Color(0x6e4c33), scarC = new T.Color(0x7d6046);
-    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = v.clone().normalize();
-      let d1 = 9, d2 = 9; for (const q of pepCells) { const d = n.distanceTo(q); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
-      const edge = d2 - d1, ridge = 1 - sm(clamp(edge / rw)), cup = sm(clamp(1 - d1 / .32)); // ridge: 1 on cell borders; cup: 1 at cell centres
-      const lump = (noise3(n.x * 1.5 + 3, n.y * 1.5, n.z * 1.5 + 9) - .5) * .1, grain = (noise3(n.x * 22, n.y * 22, n.z * 22) - .5) * .012;
-      let h = 1 + lump + ridge * .045 - cup * .055 + grain;
-      const sa = n.angleTo(SCAR), scar = 1 - sm(clamp(sa / .2)); h -= scar * .07; h += (1 - sm(clamp(Math.abs(sa - .21) / .04))) * .02; // pit with a slight rim
-      v.copy(n).multiplyScalar(h); p.setXYZ(i, v.x, v.y, v.z);
-      c.lerpColors(cellDark, cellMid, clamp(noise3(n.x * 6, n.y * 6, n.z * 6) * 1.2 - .1)).lerp(ridgeC, Math.pow(ridge, 1.3) * .85).lerp(scarC, scar * .8);
-      col.push(c.r, c.g, c.b); }
-    g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); return weldNormals(g); }
-  function wrinkled(r, ws, hs, amp, freq) { const g = new T.SphereGeometry(r, ws, hs), p = g.attributes.position, v = V(0, 0, 0);
-    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = v.clone().normalize(); let s = 0, a = 1, f = freq;
-      for (let o = 0; o < 4; o++) { s += a * (1 - Math.abs(noise3(n.x * f + 11, n.y * f + 5, n.z * f + 3) * 2 - 1)); a *= .5; f *= 2.1; }
-      v.addScaledVector(n, -s * amp); p.setXYZ(i, v.x, v.y, v.z); }
-    return weldNormals(g); }
-  // cardamom capsule (unit length 2, stalk at y = -1): elongated ≈1.9 : 1, three soft lobes, fine lengthwise ribs,
-  // a narrow neck below the stalk and a slightly pointed tip; `fine` adds a gentle bend and unevenness
-  function podGeo(ws, hs, fine) { const g = new T.SphereGeometry(1, ws, hs), p = g.attributes.position, v = V(0, 0, 0);
-    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), th = Math.atan2(z, x);
-      const body = Math.pow(Math.max(0, 1 - y * y), .42);                       // fuller, more cylindrical than an ellipse
-      const neck = y < -.55 ? lerp(.42, 1, sm(clamp((y + 1) / .45))) : 1;          // pinched neck at the stalk end
-      const tip = 1 - .22 * Math.pow(Math.max(0, y), 4);                          // slightly pointed at the far end
-      const rib = fine ? .012 * Math.pow(Math.abs(Math.sin(15 * th)), 3) : 0;
-      const f = body * neck * tip * (1 + .1 * Math.cos(3 * th) + rib) * .52;
-      v.set(Math.cos(th) * f, y, Math.sin(th) * f);
-      if (fine) { v.x += .05 * y * y; v.multiplyScalar(1 + (noise3(x * 2 + 7, y * 1.5, z * 2) - .5) * .03); }
-      p.setXYZ(i, v.x, v.y, v.z); }
-    return weldNormals(g); }
   const shadow = (o, c = true, r = true) => { o.castShadow = c; o.receiveShadow = r; return o; };
   const M = o => new T.MeshStandardMaterial(o);
   const group = () => { const g = new T.Group(); scene.add(g); return g; };
@@ -446,46 +413,58 @@ async function init() {
   const concMat = M({ map: tex(concC, 12, 14), bumpMap: tex(concC, 12, 14, false), bumpScale: .08, roughness: .9 });
   const quay = shadow(new T.Mesh(new T.PlaneGeometry(60, 70), concMat), false); quay.rotation.x = -Math.PI / 2; quay.position.set(72, .006, 0); Z.port.add(quay);
 
-  // ---------- product specimens (shared by the rain, the showcase and the spec bench) ----------
-  const vein = (u, v) => Math.pow(Math.abs(Math.sin((u + .008 * Math.sin(v * 11 + u * 37) + .004 * Math.sin(v * 29)) * Math.PI * 30)), 30) * (.55 + .45 * noise2p(u * 30, v * 6, 30, 6)); // thin pale lengthwise veins
-  const heroC = paint(1024, 512, (u, v) => {
-    const lobe = .5 + .5 * Math.cos(3 * (Math.PI - u * Math.PI * 2)), n = fbm2(u, v, 18, 5, 4), speck = noise2p(u * 256, v * 128, 256, 128);
-    let c = mix(rgb(0x5e9426), rgb(0x9ccc48), n * .55 + lobe * .25 + speck * .08);
-    c = mix(c, rgb(0xc4e284), vein(u, v) * .38);
-    if (v > .86) c = mix(c, rgb(0xa8b45a), Math.pow((v - .86) / .14, 1.5) * .7);   // stalk end (y = -1 is v = 1)
-    if (v < .05) c = mix(c, rgb(0x4d6e22), (1 - v / .05) * .6);
-    return c; });
+  // ---------- product specimens: real photographs ----------
+  // Individual pods and peppercorns cut out of two Wikimedia Commons photos (credits in the footer and README),
+  // packed into atlases. Each entry is [u, v, width, height] in atlas space (v from the top).
+  const ATLAS = {"pod":[[0.06094,0.0332,0.07812,0.18359],[0.25885,0.0332,0.08229,0.18359],[0.85833,0.02539,0.08333,0.19922],[0.46146,0.27734,0.07708,0.19531],[0.65573,0.26107,0.08854,0.22786],[0.85052,0.27539,0.09896,0.19922],[0.46458,0.52734,0.07083,0.19531],[0.65938,0.52799,0.08125,0.19401],[0.86667,0.52148,0.06667,0.20703],[0.05937,0.76367,0.08125,0.22266],[0.25521,0.79036,0.08958,0.16927],[0.45885,0.79492,0.08229,0.16016],[0.8599,0.77865,0.08021,0.19271]],"pep":[[0.02604,0.03776,0.19792,0.17448],[0.28516,0.03906,0.17969,0.17188],[0.53776,0.02604,0.17448,0.19792],[0.77734,0.02995,0.19531,0.1901],[0.27604,0.27865,0.19792,0.19271],[0.52474,0.28125,0.20052,0.1875],[0.76042,0.28255,0.22917,0.1849],[0.01953,0.52734,0.21094,0.19531],[0.28125,0.53125,0.1875,0.1875],[0.52474,0.54036,0.20052,0.16927],[0.77214,0.51823,0.20573,0.21354],[0.02474,0.79297,0.20052,0.16406]]};
+  const ATLAS_PX = { pod: [960, 768], pep: [384, 384] };
+  const aspectOf = (kind, r) => r[2] * ATLAS_PX[kind][0] / (r[3] * ATLAS_PX[kind][1]);
+  const texLoader = new T.TextureLoader(), atlasTex = {};
+  for (const [k, f] of [['pod', 'assets/cardamom.png'], ['pep', 'assets/pepper.png']]) { const t = texLoader.load(f); t.colorSpace = T.SRGBColorSpace; t.anisotropy = ANISO; atlasTex[k] = t; }
+  // camera-facing photo sprites, one draw call per kind: per instance position, in-plane rotation, size and atlas rect
+  function spriteMesh(kind, n, reflection) {
+    const base = new T.PlaneGeometry(1, 1), g = new T.InstancedBufferGeometry();
+    g.index = base.index; g.setAttribute('position', base.attributes.position); g.setAttribute('uv', base.attributes.uv);
+    const attrs = {}; for (const [name, size] of [['iPos', 3], ['iRS', 3], ['iUV', 4]]) { attrs[name] = new T.InstancedBufferAttribute(new Float32Array(n * size), size); attrs[name].setUsage(T.DynamicDrawUsage); g.setAttribute(name, attrs[name]); }
+    g.instanceCount = n;
+    const mat = new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { map: { value: atlasTex[kind] }, uMirror: { value: reflection ? -1 : 1 }, uGain: { value: reflection ? .6 : 1.16 } },
+      vertexShader: `attribute vec3 iPos; attribute vec3 iRS; attribute vec4 iUV; uniform float uMirror; varying vec2 vUv;
+        void main() { vec4 mv = modelViewMatrix * vec4(iPos, 1.); vec2 p = position.xy * iRS.yz; float c = cos(iRS.x), s = sin(iRS.x);
+          p = vec2(c * p.x - s * p.y, s * p.x + c * p.y); p.y *= uMirror; mv.xy += p; gl_Position = projectionMatrix * mv;
+          vUv = vec2(iUV.x + uv.x * iUV.z, 1. - (iUV.y + (1. - uv.y) * iUV.w)); }`,
+      fragmentShader: `uniform sampler2D map; uniform float uGain; varying vec2 vUv;
+        void main() { vec4 c = texture2D(map, vUv); if (c.a < .5) discard; gl_FragColor = vec4(c.rgb * uGain, 1.); }` });
+    const m = new T.Mesh(g, mat); m.frustumCulled = false; m.userData = attrs; return m;
+  }
   await breathe();
-  const heroBump = paint(1024, 512, (u, v) => { const k = (vein(u, v) * .45 + fbm2(u, v, 20, 6, 3) * .55) * 255; return [k, k, k]; }); // soft ribs + gentle unevenness; no pixel-level grain (it flickers when small)
-  const heroMat = new T.MeshPhysicalMaterial({ map: tex(heroC), bumpMap: tex(heroBump, 1, 1, false), bumpScale: .003, roughness: .62, sheen: .3, sheenColor: 0xe2f2b0, sheenRoughness: .7 });
-  const heroPodGeo = podGeo(lite ? 120 : 160, lite ? 72 : 96, true);
-  const pepperMat = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .72, sheen: .35, sheenColor: 0x6a5a4e, sheenRoughness: .8 }), pepperGeo = peppercorn(lite ? 128 : 200, lite ? 96 : 150);
-  const strawMat = M({ color: 0x9aa456, roughness: .8 }), tipMat = M({ color: 0x4d6a24, roughness: .7 });
-  function makePod() { const g = new T.Group(); g.add(shadow(new T.Mesh(heroPodGeo, heroMat)));
-    const stub = shadow(new T.Mesh(new T.CylinderGeometry(.045, .07, .1, 16), strawMat)); stub.position.set(.05, -1.02, 0); g.add(stub);
-    const beak = shadow(new T.Mesh(new T.ConeGeometry(.03, .05, 16), tipMat)); beak.position.set(.05, 1.01, 0); g.add(beak); return g; }
   await breathe();
 
   // ---------- hero: true-scale slow-motion rain of peppercorns (≈5 mm) and cardamom pods (≈14 × 7.5 mm) onto a glass floor ----------
   // Each piece falls under slow-motion gravity, hits the glass, bounces a few times with damping, slides and settles
   // (pods roll onto their side). The oldest settled pieces quietly shrink away and fall again, so the floor stays tidy.
   const PF = lite ? 80 : 160, PR = lite ? 170 : 340, KF = lite ? 35 : 70, KR = lite ? 60 : 120, G = .045, SR = .17; // falling / resting counts, gravity, spread radius
-  const pepGeoR = peppercorn(lite ? 28 : 36, lite ? 20 : 26, .12), podGeoR = podGeo(lite ? 32 : 40, lite ? 22 : 28, true);
-  const rainPep = new T.InstancedMesh(pepGeoR, pepperMat, PF + PR), rainPod = new T.InstancedMesh(podGeoR, heroMat, KF + KR);
-  const reflPep = new T.InstancedMesh(pepGeoR, pepperMat, PF + PR), reflPod = new T.InstancedMesh(podGeoR, heroMat, KF + KR);
-  reflPep.instanceMatrix = rainPep.instanceMatrix; reflPod.instanceMatrix = rainPod.instanceMatrix; // the reflection shares the live transforms
-  for (const m of [rainPep, rainPod, reflPep, reflPod]) m.frustumCulled = false;
-  rainPep.castShadow = rainPod.castShadow = !lite; Z.rain.add(rainPep, rainPod); mirror.add(reflPep, reflPod); mirror.visible = !lite;
+  const rainPep = spriteMesh('pep', PF + PR, false), rainPod = spriteMesh('pod', KF + KR, false);
+  const reflPep = spriteMesh('pep', PF + PR, true), reflPod = spriteMesh('pod', KF + KR, true);
+  reflPep.geometry = rainPep.geometry.clone(); reflPod.geometry = rainPod.geometry.clone(); // same attribute buffers, separate draw
+  for (const [r, m] of [[reflPep, rainPep], [reflPod, rainPod]]) for (const k of ['iPos', 'iRS', 'iUV']) r.geometry.setAttribute(k, m.userData[k]);
+  Z.rain.add(rainPep, rainPod); mirror.add(reflPep, reflPod); mirror.visible = !lite;
+  // soft contact shadows on the glass (sprites cannot cast real shadows)
+  const blobC = document.createElement('canvas'); blobC.width = blobC.height = 64; { const g = blobC.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+  const blobGeo = new T.PlaneGeometry(1, 1); blobGeo.rotateX(-Math.PI / 2);
+  const blobs = new T.InstancedMesh(blobGeo, new T.MeshBasicMaterial({ map: new T.CanvasTexture(blobC), transparent: true, depthWrite: false }), PF + PR + KF + KR);
+  blobs.frustumCulled = false; blobs.renderOrder = 3; Z.rain.add(blobs);
   const pieces = [], restQ = [], CAP = PR + KR;
   const placeXZ = P => { let a, r; do { a = rand() * 6.28; r = Math.sqrt(rand()) * SR; } while (Math.sin(a) * r > .07 || (innerWidth >= 760 && Math.cos(a) * r < -.03)); P.x = Math.cos(a) * r; P.z = Math.sin(a) * r; }; // keep clear of the lens
   const fallFromTop = P => { placeXZ(P); P.y = .3 + rand() * .35; P.vx = P.vz = 0; P.vy = -.02 - rand() * .03; P.st = 'fall'; P.tv = 0;
-    P.ax = V(rand() - .5, rand() - .5, rand() - .5).normalize(); P.spin = (rand() - .5) * 2; P.q = new T.Quaternion().setFromEuler(_e.set(rand() * 6, rand() * 6, rand() * 6)); };
-  const settle = P => { P.st = 'rest'; P.vy = 0; P.y = P.pod ? .0037 * P.sc : .0024 * P.sc;
-    P.qr = P.pod ? new T.Quaternion().setFromEuler(new T.Euler(0, rand() * 6.28, Math.PI / 2, 'YXZ')) : P.q.clone(); restQ.push(P);
+    P.ang = rand() * 6.28; P.spin = (rand() - .5) * 2; };
+  const settle = P => { P.st = 'rest'; P.vy = 0; P.y = (P.pod ? P.w : P.h) / 2; // pods come to rest lying on their side
+    P.angR = P.pod ? Math.PI / 2 * (rand() < .5 ? 1 : -1) + (rand() - .5) * .25 : P.ang; restQ.push(P);
     if (restQ.length > CAP) { const old = restQ.shift(); old.st = 'vanish'; old.tv = 0; } };
   for (const [pod, nF, nR] of [[false, PF, PR], [true, KF, KR]]) for (let i = 0; i < nF + nR; i++) {
-    const P = { pod, k: i, sc: .9 + rand() * .2 }; fallFromTop(P);
-    if (i >= nF) { placeXZ(P); P.x *= 1.25; P.z *= 1.25; settle(P); P.q.copy(P.qr); P.vx = P.vz = 0; }
+    const kind = pod ? 'pod' : 'pep', list = ATLAS[kind], r = list[Math.floor(rand() * list.length)], sc = .9 + rand() * .2;
+    const P = { pod, k: i, sc, h: (pod ? .0145 : .0049) * sc }; P.w = P.h * aspectOf(kind, r); fallFromTop(P);
+    (pod ? rainPod : rainPep).userData.iUV.setXYZW(i, r[0], r[1], r[2], r[3]);
+    if (i >= nF) { placeXZ(P); P.x *= 1.25; P.z *= 1.25; settle(P); P.ang = P.angR; P.vx = P.vz = 0; }
     else P.y = .015 + rand() * .6; // spread over the full height so rain is visible from the first frame
     pieces.push(P); }
   for (let i = restQ.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [restQ[i], restQ[j]] = [restQ[j], restQ[i]]; } // mixed ages
@@ -493,8 +472,6 @@ async function init() {
 
   // showcase: a random falling piece (peppercorn or pod) is drawn toward the lens, turns, and returns to the rain.
   // While it is close, a high-detail copy stands in for its low-poly instance.
-  const hiPep = shadow(new T.Mesh(pepperGeo, pepperMat), false, false), hiPod = makePod(); hiPod.traverse(o => o.castShadow = false);
-  hiPep.visible = hiPod.visible = false; Z.rain.add(hiPep, hiPod);
   const show = { phase: 'idle', t0: 0, wait: 3, dr: null, from: V(0, 0, 0), force: false }, _dir = V(0, 0, 0), _tgt = V(0, 0, 0);
   let focusNow = 1, cardState = '';
   const inspect = document.getElementById('inspect');
@@ -634,33 +611,32 @@ async function init() {
         else { sk = e < 3.2 ? ease(e / 3.2) : e < 6.8 ? 1 : 1 - ease((e - 6.8) / 3.2);
           camera.getWorldDirection(_dir); _tgt.copy(camera.position).addScaledVector(_dir, show.dr.pod ? .075 : .028);
           sp = show.dr; } }
-      const counts = [0, 0];
+      const counts = [0, 0]; let bi = 0;
       for (const P of pieces) {
-        if (P === sp) { _p.lerpVectors(show.from, _tgt, sk); P.q.premultiply(_q2.setFromAxisAngle(P.ax, P.spin * .3 * step)); }
+        if (P === sp) { _p.lerpVectors(show.from, _tgt, sk); P.ang += P.spin * .25 * step; }
         else {
           if (P.st === 'fall') {
-            P.vy -= G * step; P.x += P.vx * step; P.y += P.vy * step; P.z += P.vz * step; P.q.premultiply(_q2.setFromAxisAngle(P.ax, P.spin * step));
-            const r = P.pod ? .0042 * P.sc : .0024 * P.sc;
+            P.vy -= G * step; P.x += P.vx * step; P.y += P.vy * step; P.z += P.vz * step; P.ang += P.spin * step;
+            const r = P.pod ? lerp(P.w, P.h, Math.abs(Math.cos(P.ang))) / 2 : P.h / 2;
             if (P.y < r) { const hit = -P.vy; P.y = r;
               if (hit < .025) { settle(P); P.vx *= .4; P.vz *= .4; }
               else { P.vy = hit * (P.pod ? .3 : .42); P.vx += (rand() - .5) * hit * .7; P.vz += (rand() - .5) * hit * .7; // bounce: lose energy, kick sideways, tumble
-                P.ax.set(rand() - .5, rand() - .5, rand() - .5).normalize(); P.spin = (rand() - .5) * hit * 60; } }
+                P.spin = (rand() - .5) * hit * 70; } }
           } else if (P.st === 'rest') {
-            const f = Math.exp(-5 * step); P.vx *= f; P.vz *= f; P.x += P.vx * step; P.z += P.vz * step; P.q.slerp(P.qr, 1 - Math.exp(-8 * step));
+            const f = Math.exp(-5 * step); P.vx *= f; P.vz *= f; P.x += P.vx * step; P.z += P.vz * step; P.ang += (P.angR - P.ang) * (1 - Math.exp(-8 * step));
           } else { P.tv += step; if (P.tv > .6) fallFromTop(P); }
           _p.set(P.x, P.y, P.z);
         }
-        const base = (P.pod ? .0072 : .0024) * P.sc, sc = P.st === 'vanish' ? base * (1 - ease(clamp(P.tv / .6))) : base, hide = P === sp && sk > .02;
-        if (P === sp) { const hi = P.pod ? hiPod : hiPep; hi.visible = hide; hi.position.copy(_p); hi.quaternion.copy(P.q); hi.scale.setScalar(sc); }
-        _m.compose(_p, P.q, _s.setScalar(hide ? 1e-6 : sc + 1e-6));
-        (P.pod ? rainPod : rainPep).setMatrixAt(counts[+P.pod]++, _m);
+        const k = counts[+P.pod]++, A = (P.pod ? rainPod : rainPep).userData, scl = P.st === 'vanish' ? 1 - ease(clamp(P.tv / .6)) : 1;
+        A.iPos.setXYZ(k, _p.x, _p.y, _p.z); A.iRS.setXYZ(k, P.ang, P.w * scl, P.h * scl);
+        const bs = Math.max(P.w, P.h) * 1.15 * scl * clamp(1 - (_p.y - P.h / 2) / .04); // contact shadow fades as the piece rises
+        blobs.setMatrixAt(bi++, _m.compose(_p.set(_p.x, .0004, _p.z), _q.identity(), _s.set(bs + 1e-6, 1, bs * .6 + 1e-6)));
       }
-      if (!sp) hiPep.visible = hiPod.visible = false;
       const cs = t > .3 ? 'off' : sp ? (sp.pod ? 'pod' : 'pep') : 'idle';
       if (cs !== cardState) { cardState = cs; inspect.classList.toggle('off', cs === 'off'); if (cs !== 'off') inspect.innerHTML = CARDS[cs]; inspect.classList.toggle('idle', cs === 'idle'); }
       focusNow = sp ? camera.position.distanceTo(_p.lerpVectors(show.from, _tgt, sk)) : focusNow + (d - focusNow) * (1 - Math.exp(-dt * 4)); // lens locks onto the showcased piece, then eases back
       if (t < .5) post.uniforms.focus.value = lerp(focusNow, d, range(t, .1, .5));
-      rainPep.instanceMatrix.needsUpdate = rainPod.instanceMatrix.needsUpdate = true;
+      for (const m of [rainPep, rainPod]) { m.userData.iPos.needsUpdate = m.userData.iRS.needsUpdate = true; } blobs.instanceMatrix.needsUpdate = true;
     }
     if (!Z.rain.visible && cardState !== 'off') { cardState = 'off'; inspect.classList.add('off'); }
     if (Z.port.visible) {
@@ -713,31 +689,37 @@ async function init() {
     const ruler = new T.Mesh(new T.BoxGeometry(44, .8, 9.6), [M({ color: 0xe3ded2 }), M({ color: 0xe3ded2 }), M({ map: rt2, roughness: .7 }), M({ color: 0xe3ded2 }), M({ color: 0xe3ded2 }), M({ color: 0xe3ded2 })]);
     ruler.position.set(0, -.4, 0); ruler.receiveShadow = true; s2.add(ruler); // specimens rest on the ruler; ticks along its front edge
     const floor = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: .18 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.8; floor.receiveShadow = true; s2.add(floor); }
-  const sPep = shadow(new T.Mesh(pepperGeo, pepperMat)); sPep.scale.setScalar(2.25); sPep.position.set(-9.75, 2.2, -.6); s2.add(sPep); // spans the 8–12.5 mm marks
-  const sPod = makePod(); sPod.scale.setScalar(7.2); sPod.position.set(6.5, 3.75, -.6); s2.add(sPod); // lying on its side: 7.5 mm across, about 12.5 mm long
-  cam2.position.set(0, 26, 38); cam2.lookAt(0, 0, 1);
+  // real specimens: photo cut-outs standing on the ruler at true size (1 unit = 1 mm); the pod lies on its side
+  function specimen(kind, i, mmAcross, lying) {
+    const r = ATLAS[kind][i], img = atlasTex[kind].image, [AW, AH] = ATLAS_PX[kind], c = document.createElement('canvas');
+    const sw = r[2] * AW, sh = r[3] * AH; c.width = lying ? sh : sw; c.height = lying ? sw : sh; const g = c.getContext('2d');
+    if (lying) { g.translate(c.width / 2, c.height / 2); g.rotate(-Math.PI / 2); g.drawImage(img, r[0] * AW, r[1] * AH, sw, sh, -sw / 2, -sh / 2, sw, sh); }
+    else g.drawImage(img, r[0] * AW, r[1] * AH, sw, sh, 0, 0, sw, sh);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+    const s = new T.Mesh(new T.PlaneGeometry(1, 1).translate(0, .5, 0), new T.MeshBasicMaterial({ map: t, alphaTest: .5, side: T.DoubleSide, toneMapped: false })); s.rotation.x = -.35; // tilt back slightly toward the camera
+    const across = lying ? c.height : c.width; s.scale.set(c.width / across * mmAcross, c.height / across * mmAcross, 1); return s;
+  }
+  const shade = new T.CanvasTexture(blobC), shadowMat = new T.MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false });
+  let sPod = null, podLen = 12, podX = 7;
   const ringMat = M({ color: 0xb8892b, metalness: .75, roughness: .32 }), sieveOut = document.getElementById('sieve-out');
-  const ring = new T.Mesh(new T.TorusGeometry(1, .05, 16, 72), ringMat); ring.rotation.x = Math.PI / 2; sPod.add(ring);
-  function setSieve(mm) { const inner = mm / 2 / 7.2, passes = mm > 7.5; ring.scale.setScalar(inner + .05); ring.position.y = passes ? 0 : 1.12;
+  const ring = new T.Mesh(new T.TorusGeometry(1, .035, 16, 72), ringMat); ring.rotation.y = Math.PI / 2; s2.add(ring); // ring axis along the pod
+  let sieveMm = 8, need2 = true;
+  function setSieve(mm) { sieveMm = mm; const passes = mm > 7.5; ring.scale.setScalar(mm / 2); ring.position.set(passes ? podX : podX - podLen / 2 - .8, 3.75, -1.2);
     sieveOut.textContent = passes ? `The 7.5 mm capsule passes through the ${mm} mm sieve.` : `The 7.5 mm capsule is retained on the ${mm} mm sieve.`;
-    document.querySelectorAll('[data-sieve]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.sieve === mm)); }
-  document.querySelectorAll('[data-sieve]').forEach(b => b.addEventListener('click', () => setSieve(+b.dataset.sieve))); setSieve(8);
-  let rotY = 0, vel = 0, dragging = false, lastX = 0, visible2 = false, idle = 0; // rotY = π/2: capsule width across the ruler
-  sc.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; sc.setPointerCapture(e.pointerId); });
-  sc.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; rotY += dx * .012; vel = dx * .012 * 60; });
-  const stopDrag = () => { dragging = false; }; sc.addEventListener('pointerup', stopDrag); sc.addEventListener('pointercancel', stopDrag);
+    document.querySelectorAll('[data-sieve]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.sieve === mm)); need2 = true; }
+  document.querySelectorAll('[data-sieve]').forEach(b => b.addEventListener('click', () => setSieve(+b.dataset.sieve)));
+  const placeSpecimens = () => {
+    const pep = specimen('pep', 3, 4.6, false); pep.position.set(-10, 0, 0); s2.add(pep);
+    sPod = specimen('pod', 0, 7.5, true); podLen = sPod.scale.x; podX = 2 + podLen / 2; sPod.position.set(podX, 0, 0); s2.add(sPod);
+    for (const [o, w] of [[pep, 4.6], [sPod, podLen]]) { const sh = new T.Mesh(new T.PlaneGeometry(w * 1.3, 3), shadowMat); sh.rotation.x = -Math.PI / 2; sh.position.set(o.position.x, .02, .4); s2.add(sh); }
+    setSieve(sieveMm); };
+  (function waitImgs() { const ok = k => atlasTex[k].image && atlasTex[k].image.complete && atlasTex[k].image.naturalWidth; if (ok('pod') && ok('pep')) placeSpecimens(); else setTimeout(waitImgs, 100); })();
+  cam2.position.set(0, 26, 38); cam2.lookAt(0, 0, 1);
+  let visible2 = false;
   function size2() { const w = sc.clientWidth, h = sc.clientHeight; R2.setPixelRatio(Math.min(devicePixelRatio, 2)); R2.setSize(w, h, false); cam2.aspect = w / h; cam2.fov = w < 520 ? 40 : 28; cam2.updateProjectionMatrix(); }
-  addEventListener('resize', size2); size2();
-  new IntersectionObserver(es => { visible2 = es[0].isIntersecting; }).observe(sc);
-  let last2 = 0;
-  (function loop2(now) {
-    requestAnimationFrame(loop2); if (!visible2) { last2 = now; return; }
-    const dt = Math.min(.1, (now - last2) / 1000 || .016); last2 = now;
-    if (dragging) idle = 0; else { idle += dt; vel *= Math.exp(-dt * 3); rotY += vel * dt; // after a moment, settle back to the measuring position
-      if (idle > 1.2) { const home = Math.round(rotY / Math.PI) * Math.PI; rotY += (home - rotY) * (1 - Math.exp(-dt * 3)); } } // home = side profile, like a real pod lying on the ruler
-    sPep.rotation.set(.3, rotY * .8, 0); sPod.rotation.set(0, rotY, Math.PI / 2, 'YXZ');
-    R2.render(s2, cam2);
-  })(0);
+  addEventListener('resize', () => { size2(); need2 = true; }); size2();
+  new IntersectionObserver(es => { visible2 = es[0].isIntersecting; need2 = true; }).observe(sc);
+  (function loop2() { requestAnimationFrame(loop2); if (!visible2 || !need2 || !sPod) return; need2 = false; R2.render(s2, cam2); })(); // static view: draw only when something changed
 }
 </script>
 </body>

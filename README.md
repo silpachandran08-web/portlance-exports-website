@@ -19,6 +19,15 @@ No build step, no server code.
 Deployed on Vercel from this repo's `main` branch: every push to `main` redeploys automatically.
 No build step: Vercel serves `index.html` and `vendor/` as static files.
 
+## Image credits
+The falling spices and spec-bench specimens are cut out of two Wikimedia Commons photographs
+(`assets/cardamom.png`, `assets/pepper.png`, colour-adjusted):
+- Cardamom: "A aesthetic Cardamom.JPG" by Thamizhpparithi Maari, CC BY-SA 3.0
+- Peppercorns: "Piper nigrum Dried fruits with and without pericarp - Penja Cameroun.jpg" by Didier Descouens, CC BY-SA 4.0
+
+The credit line in the page footer must stay while these images are used. Replacing them with your own
+product photos (shot on a plain white background) removes that requirement.
+
 ## Enquiry emails (FormSubmit)
 The quote form posts to formsubmit.co, which emails each enquiry to the address in the form's
 `data-email` attribute (`mishalms596@gmail.com`). No account or server code is needed.
