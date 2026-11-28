@@ -2,751 +2,122 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Portlance Exports — Black Pepper &amp; Green Cardamom Exporters</title>
-<meta name="description" content="Portlance Exports sources, dries, grades and ships whole black pepper and 7–8 mm deep green cardamom for importers and wholesalers. Samples before contract.">
-<meta property="og:title" content="Portlance Exports — Black Pepper &amp; Green Cardamom">
-<meta property="og:description" content="Whole black pepper and 7–8 mm deep green cardamom, graded to order and shipped worldwide.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://portlanceexports.com/">
-<meta name="theme-color" content="#F6F5F0">
-<script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"Organization","name":"Portlance Exports","url":"https://portlanceexports.com/","email":"mishalms596@gmail.com"},
- {"@type":"Product","name":"Black pepper, whole","description":"Sun-dried, machine-cleaned whole black pepper. Grade and bulk density to the buyer's specification.","brand":{"@type":"Brand","name":"Portlance Exports"}},
- {"@type":"Product","name":"Green cardamom 7–8 mm, deep green","description":"Whole green cardamom capsules, 7–8 mm, deep green, cured at 45–50 °C, moisture ≤ 10 %.","brand":{"@type":"Brand","name":"Portlance Exports"}}]}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Layout: full-bleed 3D (slow-motion spice rain, then the export route) behind a left narrative column; spec-sheet sections on solid ground below */
-:root{
-  --chalk:#F7F6F2; --panel:#FBFAF7; --stone:#ECE9E1; --ink:#16201B; --ink-2:#46524B; --mist:#8C9A8F;
-  --cardamom:#3F6B2A; --pepper:#3B2A22; --saffron:#B8892B; --line:#E2DED3;
-  --accent:var(--cardamom);
-  --display:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; /* labels and spec values: same clean sans, set small */
-  --gut:max(24px,6vw);
-  --bg-rgb:247,246,242; --panel-rgb:251,250,247; --ink-rgb:30,42,36; --stone-rgb:231,228,218;
-  --foot-bg:#16201B; --foot-fg:#c9d2cb;
-  color-scheme:light;
-}
-/* dark theme: same layout, near-black ground, brighter accents for contrast */
-:root[data-theme="dark"]{
-  --chalk:#0F0E0C; --panel:#171612; --stone:#1C1B17; --ink:#EEE8DC; --ink-2:#ABA493; --mist:#7D776A;
-  --cardamom:#8FBF5E; --pepper:#D59A6A; --saffron:#C9A062; --line:#2C2A24;
-  --bg-rgb:15,14,12; --panel-rgb:23,22,18; --ink-rgb:238,232,220; --stone-rgb:28,27,23;
-  --foot-bg:#070706; --foot-fg:#9D968A; color-scheme:dark;
-}
-#theme{font:500 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);background:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-#theme:hover{color:var(--ink);border-color:var(--ink-2)}
-@media (max-width:760px){#theme span{display:none}#theme{padding:9px}header nav{gap:10px}}
-#theme i{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--ink)}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--chalk);color:var(--ink);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-#scene{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
-#scene.ready{opacity:1}
-.scrim{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(var(--bg-rgb),.9) 0,rgba(var(--bg-rgb),0) 14%)}
-#progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:30;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
-.copy>*{transition:opacity .8s cubic-bezier(.2,.7,0,1),transform .8s cubic-bezier(.2,.7,0,1)}
-.copy:not(.in)>*{opacity:0;transform:translateY(14px)}
-.copy>:nth-child(2){transition-delay:.06s}.copy>:nth-child(3){transition-delay:.12s}.copy>:nth-child(4){transition-delay:.18s}.copy>:nth-child(5){transition-delay:.24s}
-#inspect{position:fixed;right:max(20px,3vw);bottom:max(24px,4vh);z-index:15;width:min(300px,calc(100vw - 32px));padding:18px 20px;border-radius:16px;background:rgba(var(--panel-rgb),.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 20px 50px -24px rgba(22,32,27,.3);transition:opacity .5s,transform .5s}
-#inspect.off{opacity:0;transform:translateY(10px);pointer-events:none}
-#inspect small{display:block;font:600 .64rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-#inspect b{display:block;font:600 1.05rem/1.3 var(--display);margin:8px 0 6px;color:var(--ink)}
-#inspect p{font-size:.85rem;line-height:1.5;color:var(--ink-2)}
-#inspect dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.82rem;margin-top:6px}#inspect dt{color:var(--ink-2)}#inspect dd{color:var(--ink);font-weight:500}
-.sieve{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
-.sieve span{font:600 .64rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
-.sieve button{font:500 .8rem/1 var(--body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 11px;cursor:pointer}
-.sieve button[aria-pressed="true"]{background:var(--ink);color:var(--chalk);border-color:var(--ink)}
-.sieve output{flex-basis:100%;font-size:.84rem;color:var(--ink);margin-top:4px}
-#veil{position:fixed;inset:0;z-index:1;background:var(--chalk);opacity:0;pointer-events:none;transition:opacity .28s ease}
-#veil.on{opacity:1}
-
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;
-  padding:calc(env(safe-area-inset-top,0px) + 18px) max(24px,4vw) 18px}
-.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1}
-.brand b{font:600 1.5rem/1 var(--display);letter-spacing:-.01em}
-.brand small{font:500 .6rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
-header nav{display:flex;align-items:center;gap:26px}
-header nav a{font:500 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink-2)}
-header nav a:hover{color:var(--ink)}
-header nav a.cta{color:var(--chalk);background:var(--ink);padding:12px 16px;border-radius:10px}
-
-.stage{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:120px var(--gut) 80px}
-.copy{max-width:34rem;transition:opacity .9s ease,transform .9s ease;position:relative;padding:34px 36px;border-radius:22px;
-  background:rgba(var(--panel-rgb),.86);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
-  border:1px solid var(--line);box-shadow:0 1px 0 rgba(var(--panel-rgb),.6) inset,0 24px 60px -24px rgba(30,42,36,.22)} /* frosted panel: text always sits on a calm surface */
-.copy:not(.in){opacity:0;transform:translateY(22px)}
-.kicker{display:flex;align-items:center;gap:12px;font:500 .7rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);transition:color .4s}
-.kicker::after{content:"";width:40px;height:1px;background:var(--saffron)}
-h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(2.7rem,5.4vw,4.9rem);line-height:1.02;margin:20px 0 20px}
-h2{font-size:clamp(2.3rem,4.2vw,3.7rem);line-height:1.05;margin:18px 0 16px}
-h1 em,h2 em{font-style:normal;color:var(--accent)}
-.copy>p{color:var(--ink-2);font-size:1.04rem;max-width:34em}
-.spec{display:grid;grid-template-columns:auto 1fr;margin-top:26px;border-top:1px solid var(--line)}
-.spec dt,.spec dd{padding:10px 0;border-bottom:1px solid var(--line)}
-.spec dt{font:500 .64rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);padding-right:26px;display:flex;align-items:center}
-.spec dd{font:400 .84rem/1.4 var(--mono);font-variant-numeric:tabular-nums}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:28px}
-.btn{display:inline-block;background:var(--ink);color:var(--chalk);text-decoration:none;border:0;cursor:pointer;border-radius:10px;
-  font:500 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:16px 22px;transition:background .2s}
-.btn:hover{background:var(--accent);transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(22,32,27,.45)}
-.btn{transition:background .2s,transform .2s,box-shadow .2s}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--chalk)}
-.link{font:500 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--saffron);padding-bottom:6px}
-
-#rail{position:fixed;right:max(18px,2.4vw);top:50%;transform:translateY(-50%);z-index:20;list-style:none;display:grid;gap:13px;transition:opacity .5s}
-#rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font:500 .62rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(30,42,36,.38)}
-#rail a::after{content:"";width:14px;height:1px;background:currentColor;transition:width .3s}
-#rail a span{opacity:0;transition:opacity .3s}
-#rail a:hover span,#rail a.on span{opacity:1}
-#rail a.on{color:var(--ink)}
-#rail a.on::after{width:34px;background:var(--accent)}
-
-.sheet{position:relative;z-index:3;background:var(--chalk);border-top:1px solid var(--line);padding:110px var(--gut)}
-.sheet.alt{background:var(--stone)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 80px;align-items:end;margin-bottom:50px}
-.head p{color:var(--ink-2);max-width:34em}
-.bench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
-.viewer{background:linear-gradient(180deg,var(--panel),var(--stone));border:1px solid var(--line);border-radius:20px;overflow:hidden}
-#spec{display:block;width:100%;height:380px}
-#spec:active{cursor:grabbing}
-.viewer figcaption{font:400 .72rem/1.5 var(--mono);color:var(--ink-2);padding:12px 18px;border-top:1px solid var(--line)}
-.cards{display:grid;gap:18px}
-.card{border:1px solid var(--line);border-radius:18px;padding:24px 24px 20px;background:var(--chalk);transition:box-shadow .3s,border-color .3s}
-.card h3{font:600 1.6rem/1.15 var(--display);display:flex;align-items:center;gap:10px}
-.card h3 i{width:12px;height:12px;border-radius:50%;flex:none}
-.card .spec{margin-top:14px}
-.badge{display:inline-block;font:500 .62rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--saffron);color:var(--ink);border-radius:999px;padding:6px 10px;margin-top:14px}
-.card .btn{margin-top:16px;padding:13px 18px}
-.note{margin-top:22px;font:400 .74rem/1.6 var(--mono);color:var(--ink-2)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
-.steps div{padding:28px 26px 0 0}
-.steps div+div{padding-left:26px;border-left:1px solid var(--line)}
-.steps i{font:500 .66rem/1 var(--mono);letter-spacing:.16em;color:var(--accent);font-style:normal}
-.steps h3{font:600 1.55rem/1.15 var(--display);margin:16px 0 10px}
-.steps p{color:var(--ink-2);font-size:.93rem}
-.docs{margin-top:46px;display:grid;grid-template-columns:auto 1fr;gap:10px 40px;align-items:baseline;border-top:1px solid var(--line);padding-top:24px}
-.docs span{font:500 .64rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
-.docs p{font:600 1.25rem/1.5 var(--display)}
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:80px}
-.contact .spec{margin-top:36px}
-form{display:grid;gap:24px;align-content:start}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-label{display:grid;gap:9px;font:500 .64rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-input,select,textarea{font:400 1rem/1.4 var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(var(--ink-rgb),.3);padding:8px 0 11px;border-radius:0}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
-textarea{resize:vertical}
-form .btn{justify-self:start}
-footer .credit{flex-basis:100%;font-size:.62rem;letter-spacing:.02em;opacity:.75}footer .credit a{color:inherit}
-footer{position:relative;z-index:3;background:var(--foot-bg);color:var(--foot-fg);padding:26px var(--gut) calc(26px + env(safe-area-inset-bottom,0px));
-  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 .7rem/1.5 var(--mono);letter-spacing:.08em}
-
-@media (max-width:1000px){
-  #rail{display:none}
-  header nav a:not(.cta){display:none}
-  .head,.contact,.bench{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .steps div:nth-child(3){border-left:0;padding-left:0}
-}
-@media (max-width:760px){
-  header{flex-wrap:wrap;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:linear-gradient(rgba(var(--bg-rgb),.96),rgba(var(--bg-rgb),.85) 75%,rgba(var(--bg-rgb),0))}
-  .brand small{display:none}.brand b{font-size:1.25rem}
-  header nav a.cta{padding:10px 12px;font-size:.64rem}
-  header{flex-wrap:nowrap}.brand b{font-size:1.05rem;white-space:nowrap}header nav a.cta{white-space:nowrap;padding:10px 10px;letter-spacing:.08em}
-  #inspect{top:72px;bottom:auto;right:12px;width:min(230px,60vw);padding:12px 14px}#inspect p{display:none}
-  #inspect.idle{opacity:0;pointer-events:none}
-  .copy{padding:22px 20px}
-  #top .copy .spec{display:none}
-  #top .copy .actions{gap:10px;margin-top:18px}#top .copy .btn{padding:13px 14px;font-size:.66rem}
-  .scrim{background:linear-gradient(0deg,rgba(var(--bg-rgb),.97) 0,rgba(var(--bg-rgb),.88) 42%,rgba(var(--bg-rgb),0) 68%),linear-gradient(180deg,rgba(var(--bg-rgb),.8) 0,rgba(var(--bg-rgb),0) 18%)}
-  .stage{align-items:flex-end;padding:150px 20px 8vh}
-  h2{font-size:2.1rem}
-  h1{font-size:2.3rem;margin:14px 0}
-  .stage#top .copy>p{font-size:.95rem}
-  .sheet{padding:76px 20px}
-  #spec{height:300px}
-  .steps{grid-template-columns:1fr}
-  .steps div,.steps div+div{border-left:0;padding-left:0;padding-bottom:10px}
-  .row,.docs{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.copy,#scene,#veil{transition:none}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portlance Exports | Black Pepper & Green Cardamom Exporters</title>
+<meta name="description" content="Portlance Exports supplies whole black pepper and 7–8 mm deep green cardamom to importers and wholesalers worldwide.">
+<meta property="og:title" content="Portlance Exports | Black Pepper & Green Cardamom Exporters"><meta property="og:description" content="Portlance Exports supplies whole black pepper and 7–8 mm deep green cardamom to importers and wholesalers worldwide."><meta property="og:type" content="website">
+<meta name="theme-color" content="#151210">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 40 40' aria-hidden='true'><circle cx='20' cy='20' r='19' fill='%23c8432b'/><path d='M20 8c6 4 8 11 4 18-2 3-5 5-8 6 2-3 3-6 3-10 0-5-1-9 1-14z' fill='%23fff' opacity='.95'/><circle cx='14' cy='27' r='3.2' fill='%231d1916'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="scrim" id="scrim"></div>
-
-<header>
-  <a class="brand" href="#top"><b>Portlance Exports</b><small>Export &amp; Import · Wholesale</small></a>
-  <nav><button id="theme" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a href="journey.html">From seed</a><a href="#journey">Export</a><a href="#products">Specs</a><a href="#process">Process</a><a class="cta" href="#contact">Request a quote</a></nav>
+<body class="">
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Portlance Exports, home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#c8432b"/><path d="M20 8c6 4 8 11 4 18-2 3-5 5-8 6 2-3 3-6 3-10 0-5-1-9 1-14z" fill="#fff" opacity=".95"/><circle cx="14" cy="27" r="3.2" fill="#1d1916"/></svg><span><b>Portlance Exports</b><small>Spice exporters</small></span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="products.html">Products</a><a href="story.html">Our Story</a><a href="contact.html">Contact Us</a></nav>
+    <a class="head-cta" href="contact.html">Request a quote</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
 </header>
-<ol id="rail" aria-label="Sections"></ol>
-<div id="progress" aria-hidden="true"></div>
-<aside id="inspect" class="off" aria-live="polite"><small>Inspection</small><b>Tap the falling spices</b><p>Click or tap anywhere on the scene to pull a peppercorn or a cardamom pod in for a closer look.</p></aside>
+<main>
+  <section class="hero" aria-label="Featured">
+    <div class="slide"><img src="img/hero-pepper.jpg" alt="Whole black peppercorns on dark slate">
+      <div class="wrap"><div class="copy"><div class="eyebrow">Black pepper · Green cardamom</div><h1>Whole spices, exported with care.</h1>
+        <p>Graded, packed and sealed at origin for importers and wholesalers worldwide.</p>
+        <div class="actions"><a class="btn" href="products.html">Explore products →</a><a class="btn ghost" href="contact.html">Request a quote</a></div></div></div></div>
+    <div class="slide"><img src="img/hero-cardamom.jpg" alt="Green cardamom pods on dark slate">
+      <div class="wrap"><div class="copy"><div class="eyebrow">Green cardamom</div><h2>The green standard.</h2>
+        <p>7–8 mm deep green capsules, cured at gentle heat to hold colour and aroma.</p>
+        <div class="actions"><a class="btn" href="product.html?p=green-cardamom">View cardamom →</a></div></div></div></div>
+    <div class="slide"><img src="img/hero-both.jpg" alt="Black pepper and green cardamom on dark slate">
+      <div class="wrap"><div class="copy"><div class="eyebrow">Samples before contract</div><h2>One partner for both spices.</h2>
+        <p>Consistent lots, clear specifications and samples before you sign.</p>
+        <div class="actions"><a class="btn" href="contact.html?type=Sample">Request a sample →</a></div></div></div></div>
+    <div class="dots" role="group" aria-label="Slides"></div>
+  </section>
 
-<main id="journey-wrap">
-  <section class="stage" id="top" data-name="Intro">
-    <div class="copy in">
-      <div class="kicker">Black pepper · Green cardamom · Exporters</div>
-      <h1>Whole spices, <em>exported with care.</em></h1>
-      <p>Portlance Exports supplies whole black pepper and 7–8 mm deep green cardamom to importers and wholesalers worldwide, graded, packed and sealed at origin.</p>
-      <dl class="spec"><dt>Black pepper</dt><dd>Whole · sun-dried · grade to order</dd><dt>Green cardamom</dt><dd>7–8 mm · deep green</dd></dl>
-      <div class="actions"><a class="btn" href="#contact" data-type="Quote">Request a quote</a><a class="btn ghost" href="#contact" data-type="Sample">Request a sample</a></div>
-      <a class="link" href="journey.html" style="display:inline-block;margin-top:22px">Watch the crop grow, from seed to shipment →</a>
-      <p class="sr">Scene: whole black peppercorns and green cardamom capsules falling in slow motion onto a glass floor, bouncing and scattering.</p>
+  <section>
+    <div class="wrap">
+      <div class="title reveal"><h2>Our Spices</h2><p>Two products, each to a clear specification.</p></div>
+      <div class="spices">
+        <a class="spice reveal d1" href="product.html?p=black-pepper"><figure><img src="img/heap-pepper.webp" alt="Whole black peppercorns"></figure><h3>Black Pepper</h3><span>Whole · sun-dried · graded to order</span></a>
+        <a class="spice reveal d2" href="product.html?p=green-cardamom"><figure><img src="img/heap-cardamom.webp" alt="Green cardamom pods"></figure><h3>Green Cardamom</h3><span>7–8 mm · deep green</span></a>
+      </div>
     </div>
   </section>
 
-  <section class="stage" id="journey" data-name="Load">
-    <div class="copy">
-      <div class="kicker">Packed, loaded &amp; sealed</div>
-      <h2>Packed, loaded, <em>sealed at origin.</em></h2>
-      <p>Every lot is cleaned, graded and tested, packed to your specification, then stuffed and sealed into the container at our end with the export documents ready.</p>
-      <dl class="spec"><dt>Black pepper</dt><dd>25 / 50 kg jute or PP bags</dd><dt>Green cardamom</dt><dd>10 / 25 kg lined cartons or bags</dd><dt>Shipments</dt><dd>20′ / 40′ FCL · LCL</dd><dt>Documents</dt><dd>Phyto · Origin · Quality</dd></dl>
-      <p class="sr">Scene: jute sacks are lowered into a shipping container shown in see-through mode, then the doors close.</p>
+  <section class="alt">
+    <div class="wrap">
+      <div class="title reveal"><h2>Our Story</h2></div>
+      <div class="story-img reveal"><img src="img/pepper-macro.jpg" alt="Close-up of dried black peppercorns" loading="lazy"></div>
+      <div class="split">
+        <h3 class="reveal">Rooted in the spice trade, built for buyers.</h3>
+        <div class="reveal d1"><p>Portlance Exports brings whole black pepper and green cardamom from the growers we work with to importers, wholesalers and food manufacturers. Every lot is cleaned, graded and tested before it is packed and sealed into the container at our end.</p>
+          <a class="link" href="story.html">Read our story →</a></div>
+      </div>
     </div>
   </section>
 
-  <section class="stage" data-name="Ship">
-    <div class="copy">
-      <div class="kicker">Delivered</div>
-      <h2>One partner <em>for both spices.</em></h2>
-      <p>Black pepper and green cardamom from one exporter: consistent lots, clear specifications and samples before you contract.</p>
-      <dl class="spec"><dt>Terms</dt><dd>FOB · CFR · CIF</dd><dt>Samples</dt><dd>Before contract</dd></dl>
-      <div class="actions"><a class="btn" href="#contact" data-type="Quote">Request a quote</a><a class="btn ghost" href="#contact" data-type="Sample">Request a sample</a></div>
-      <p class="sr">Scene: the sealed container in a port yard among stacked containers.</p>
+  <section>
+    <div class="wrap">
+      <div class="title reveal"><h2>What We Stand For</h2></div>
+      <div class="values">
+      <div class="reveal d1"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38c0-16 10-26 28-28 0 18-10 28-26 28"/><path d="M10 38 26 22"/></svg><h4>Traceable sourcing</h4><p>Every lot from known growers</p></div>
+      <div class="reveal d2"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="14"/><path d="M14 18h20M12 24h24M14 30h20M18 13v22M24 10v28M30 13v22"/></svg><h4>Consistent grades</h4><p>Sized and sorted to contract</p></div>
+      <div class="reveal d3"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 8h10M21 8v11L11 37a3 3 0 0 0 3 4h20a3 3 0 0 0 3-4L27 19V8"/><path d="M15 30h18"/></svg><h4>Tested quality</h4><p>Moisture, colour, purity</p></div>
+      <div class="reveal d4"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15 24 7l16 8v18l-16 8-16-8z"/><path d="M8 15l16 8 16-8M24 23v18"/></svg><h4>Careful packing</h4><p>Jute, PP or lined cartons</p></div>
+      <div class="reveal d4"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24l8-8 7 3 5-3 7 1 9 7"/><path d="M14 16l-4 14 9 9c2 2 4 2 6 0l10-10"/><path d="M21 31l4 4M25 27l5 5"/></svg><h4>Fair dealing</h4><p>Samples before contract</p></div>
+    </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="title reveal"><h2>Why Choose Portlance?</h2></div>
+      <div class="why">
+      <article class="reveal d1"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38c0-16 10-26 28-28 0 18-10 28-26 28"/><path d="M10 38 26 22"/></svg><h3>Farm-direct sourcing</h3><p>Bought from growers we know, so every lot is traceable to its estate and harvest.</p></article>
+      <article class="reveal d2"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="14"/><path d="M14 18h20M12 24h24M14 30h20M18 13v22M24 10v28M30 13v22"/></svg><h3>Graded to your specification</h3><p>Cleaned, sieved and sorted by size, density and colour to the grade on your contract.</p></article>
+      <article class="reveal d3"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 8h10M21 8v11L11 37a3 3 0 0 0 3 4h20a3 3 0 0 0 3-4L27 19V8"/><path d="M15 30h18"/></svg><h3>Tested before packing</h3><p>Moisture, colour and purity checked for every lot, with a reference sample kept on file.</p></article>
+      <article class="reveal d4"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 32h36l-5 8H11z"/><path d="M12 32V20h24v12M18 20v-6h12v6M24 8v6"/></svg><h3>Export handled end to end</h3><p>Container stuffed and sealed at origin, with phytosanitary, origin and quality documents ready.</p></article>
+    </div>
+    </div>
+  </section>
+
+  <section class="promo">
+    <img src="img/hero-both.jpg" alt="" loading="lazy">
+    <div class="wrap"><div class="reveal"><h2>Samples before you sign.</h2><p>Tell us the product, grade and destination port. We send a sample and a quote before you commit.</p>
+      <div class="actions"><a class="btn" href="contact.html?type=Sample">Request a sample →</a></div></div></div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="title reveal"><h2>Our Products</h2><p>Whole spices for importers, wholesalers and food manufacturers.</p></div>
+      <div class="products">
+      <a class="product reveal d1" href="product.html?p=black-pepper"><figure><img src="img/heap-pepper.webp" alt="A heap of whole black peppercorns" loading="lazy"></figure>
+        <div class="body"><h3>Black Pepper, Whole</h3><p>Sun-dried, machine cleaned, graded by size and density to your specification.</p>
+        <div class="tags"><span>Grade to order</span><span>25 / 50 kg bags</span><span>Moisture ≤ 12 %</span></div><span class="link">View details →</span></div></a>
+      <a class="product reveal d2" href="product.html?p=green-cardamom"><figure><img src="img/heap-cardamom.webp" alt="A heap of green cardamom pods" loading="lazy"></figure>
+        <div class="body"><h3>Green Cardamom 7–8 mm</h3><p>Deep green capsules, cured at gentle heat to hold colour and aroma.</p>
+        <div class="tags"><span>7–8 mm</span><span>Deep green</span><span>Moisture ≤ 10 %</span></div><span class="link">View details →</span></div></a>
+    </div>
     </div>
   </section>
 </main>
-
-<section class="sheet" id="products">
-  <div class="head">
-    <div><div class="kicker">Products</div><h2>The spec bench</h2></div>
-    <p>Two products, each to a clear specification. Real specimens at true size on a millimetre ruler; try the sieve test, then add either one to your enquiry.</p>
-  </div>
-  <div class="bench">
-    <figure class="viewer">
-      <canvas id="spec" role="img" aria-label="Photographs of a whole black peppercorn and a green cardamom capsule on a millimetre ruler. The cardamom capsule is about 7.5 mm across."></canvas>
-      <div class="sieve" role="group" aria-label="Sieve test"><span>Sieve test</span><button data-sieve="6" aria-pressed="false">6 mm</button><button data-sieve="7" aria-pressed="false">7 mm</button><button data-sieve="8" aria-pressed="true">8 mm</button><output id="sieve-out">The 7.5 mm capsule passes through the 8 mm sieve.</output></div>
-      <figcaption>Real photographed specimens · ruler in millimetres · peppercorn about 4.5 mm · cardamom capsule 7.5 mm across. A 7–8 mm grade passes the 8 mm sieve and is retained on the 7 mm sieve.</figcaption>
-    </figure>
-    <div class="cards">
-      <article class="card" data-for="pepper">
-        <h3><i style="background:#2f211a"></i>Black pepper, whole</h3>
-        <dl class="spec"><dt>Process</dt><dd>Sun-dried, machine cleaned</dd><dt>Grade / density</dt><dd>To your specification (g/L)</dd><dt>Moisture</dt><dd>≤ 12 % typical</dd><dt>Packing</dt><dd>25 / 50 kg jute or PP bags</dd></dl>
-        <span class="badge">Grade on request · samples before contract</span><br>
-        <button class="btn" data-add="Black pepper, whole (grade to specification)">Add to enquiry</button>
-      </article>
-      <article class="card" data-for="cardamom">
-        <h3><i style="background:#4E7A2E"></i>Green cardamom 7–8 mm</h3>
-        <dl class="spec"><dt>Capsule size</dt><dd>7–8 mm</dd><dt>Colour</dt><dd>Deep green</dd><dt>Moisture</dt><dd>≤ 10 %</dd><dt>Packing</dt><dd>10 / 25 kg lined cartons or bags</dd></dl>
-        <span class="badge">Cured at 45–50 °C · samples before contract</span><br>
-        <button class="btn" data-add="Green cardamom 7–8 mm, deep green">Add to enquiry</button>
-      </article>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#c8432b"/><path d="M20 8c6 4 8 11 4 18-2 3-5 5-8 6 2-3 3-6 3-10 0-5-1-9 1-14z" fill="#fff" opacity=".95"/><circle cx="14" cy="27" r="3.2" fill="#1d1916"/></svg><span><b>Portlance Exports</b><small>Spice exporters</small></span></a>
+        <p>Whole black pepper and 7–8 mm green cardamom for importers and wholesalers, graded, packed and sealed at origin.</p></div>
+      <div><h5>Quick links</h5><a href="index.html">Home</a><a href="products.html">Products</a><a href="story.html">Our Story</a><a href="contact.html">Contact Us</a></div>
+      <div><h5>Our products</h5><a href="product.html?p=black-pepper">Black pepper</a><a href="product.html?p=green-cardamom">Green cardamom 7–8 mm</a><a href="contact.html?type=Sample">Request a sample</a></div>
+      <div><h5>For enquiries</h5><a href="mailto:mishalms596@gmail.com">mishalms596@gmail.com</a><a href="https://portlanceexports.com">portlanceexports.com</a></div>
     </div>
+    <div class="fine"><span>© <span data-year></span> Portlance Exports. All rights reserved.</span>
+      <span>Spice photographs: Thamizhpparithi Maari, Augustus Binu (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), Hubertl (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), Didier Descouens (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) via Wikimedia Commons; cut out and composited.</span></div>
   </div>
-  <p class="note">Typical values. Final specification is agreed per contract.</p>
-</section>
-
-<section class="sheet alt" id="process">
-  <div class="head">
-    <div><div class="kicker">Process</div><h2>How each lot is handled</h2></div>
-    <p>Wholesale volumes, handled with the care of a family estate, from the grower to the container door.</p>
-  </div>
-  <div class="steps">
-    <div><i>01</i><h3>Estate-direct sourcing</h3><p>Bought from growers we know, so every lot is traceable to its estate and harvest.</p></div>
-    <div><i>02</i><h3>Cleaning &amp; grading</h3><p>Destoned, sieved and sorted by size, density and colour to the specification on your contract.</p></div>
-    <div><i>03</i><h3>Quality testing</h3><p>Moisture, colour and purity checked before packing. A reference sample is kept for every lot.</p></div>
-    <div><i>04</i><h3>Export handling</h3><p>Container stuffing and sealing at origin, export documents and shipment tracking.</p></div>
-  </div>
-  <div class="docs"><span>With every shipment</span><p>Phytosanitary certificate · Certificate of origin · Quality report · Packing list</p></div>
-</section>
-
-<section class="sheet" id="contact">
-  <div class="contact">
-    <div>
-      <div class="kicker">Enquiries</div>
-      <h2>Request a quote or sample</h2>
-      <p style="color:var(--ink-2);max-width:30em">Tell us the product, quantity and destination port. We reply with pricing and availability, or arrange a sample before you contract.</p>
-      <dl class="spec"><dt>Email</dt><dd><a href="mailto:mishalms596@gmail.com">mishalms596@gmail.com</a></dd><dt>Website</dt><dd>portlanceexports.com</dd></dl>
-    </div>
-    <!-- Enquiries are emailed to data-email via FormSubmit (formsubmit.co); the first submission sends that inbox a one-time activation link -->
-    <form id="quote" name="quote" data-email="mishalms596@gmail.com">
-      <p hidden><label>Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label></p>
-      <div class="row"><label for="f-name">Name<input id="f-name" name="name" required autocomplete="name"></label><label for="f-co">Company<input id="f-co" name="company" autocomplete="organization"></label></div>
-      <div class="row"><label for="f-email">Email<input id="f-email" name="email" type="email" required autocomplete="email"></label><label for="f-phone">Phone / WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label></div>
-      <div class="row"><label for="f-type">Request<select id="f-type" name="request"><option>Quote</option><option>Sample</option></select></label><label for="f-prod">Product<select id="f-prod" name="product"><option>Black pepper, whole (grade to specification)</option><option>Green cardamom 7–8 mm, deep green</option><option>Both</option></select></label></div>
-      <div class="row"><label for="f-qty">Quantity<input id="f-qty" name="qty" placeholder="e.g. 1 × 20′ FCL, or 1 kg sample"></label><label for="f-port">Destination port<input id="f-port" name="port" placeholder="e.g. Jebel Ali"></label></div>
-      <label for="f-msg">Notes<textarea id="f-msg" name="msg" rows="3" placeholder="Grade, packing, delivery window"></textarea></label>
-      <button class="btn" type="submit">Send enquiry</button>
-      <p id="quote-status" class="note" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
-<footer><span>© <span id="yr"></span> Portlance Exports</span><span>Black pepper · Green cardamom · Export &amp; wholesale</span>
-  <small class="credit">Spice photographs: cardamom by <a href="https://commons.wikimedia.org/wiki/File:A_aesthetic_Cardamom.JPG">Thamizhpparithi Maari</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); peppercorns by <a href="https://commons.wikimedia.org/wiki/File:Piper_nigrum_Dried_fruits_with_and_without_pericarp_-_Penja_Cameroun.jpg">Didier Descouens</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), via Wikimedia Commons. Cut out and colour-adjusted; adapted images shared under the same licences.</small></footer>
-
-<script src="vendor/three.min.js"></script>
-<script>
-// light / dark switch, remembered per visitor
-const isDark = () => document.documentElement.dataset.theme === 'dark';
-const themeBtn = document.getElementById('theme');
-const paintThemeBtn = () => { themeBtn.setAttribute('aria-pressed', isDark()); themeBtn.querySelector('span').textContent = isDark() ? 'Light' : 'Dark'; themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme'); };
-themeBtn.addEventListener('click', () => { if (isDark()) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'dark'; try { localStorage.setItem('theme', isDark() ? 'dark' : 'light'); } catch (e) {} paintThemeBtn(); });
-paintThemeBtn();
-document.getElementById('yr').textContent = new Date().getFullYear();
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => { document.getElementById('f-type').value = a.dataset.type; }));
-const progress = document.getElementById('progress');
-const setProgress = () => { const h = document.documentElement.scrollHeight - innerHeight; progress.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
-addEventListener('scroll', setProgress, { passive: true }); setProgress();
-const lite = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4; // phones / low-memory: lighter 3D tier
-
-document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
-  document.getElementById('f-prod').value = b.dataset.add;
-  document.getElementById('contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), reduce ? 0 : 700);
-}));
-
-// ---------- enquiry form: FormSubmit emails data-email; falls back to the visitor's mail app ----------
-document.getElementById('quote').addEventListener('submit', async e => {
-  e.preventDefault();
-  const form = e.target, btn = form.querySelector('button'), status = document.getElementById('quote-status'), f = new FormData(form);
-  btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = '';
-  try {
-    const data = Object.fromEntries(f);
-    Object.assign(data, { _subject: `Website ${data.request.toLowerCase()} request: ${data.product} (${data.name})`, _replyto: data.email, _template: 'table', _captcha: 'false' });
-    const res = await fetch(`https://formsubmit.co/ajax/${form.dataset.email}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-    const out = await res.json().catch(() => ({}));
-    if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
-    form.reset(); btn.textContent = 'Enquiry sent';
-    status.textContent = 'Thank you. We have your enquiry and will reply by email, usually within one working day.';
-  } catch {
-    btn.disabled = false; btn.textContent = 'Send enquiry';
-    status.textContent = 'Could not send from this page, so your email app is opening with the enquiry filled in.';
-    const body = `Request: ${f.get('request')}\nName: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nProduct: ${f.get('product')}\nQuantity: ${f.get('qty')}\nDestination port: ${f.get('port')}\n\n${f.get('msg')}`;
-    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Enquiry: ' + f.get('product'))}&body=${encodeURIComponent(body)}`;
-  }
-});
-
-// ---------- stage rail + reveal ----------
-const stages = [...document.querySelectorAll('.stage')];
-const rail = document.getElementById('rail'), scrim = document.getElementById('scrim');
-stages.forEach((s, i) => {
-  const li = document.createElement('li'), a = document.createElement('a');
-  a.href = '#'; a.innerHTML = `<span>${s.dataset.name}</span>`;
-  a.onclick = ev => { ev.preventDefault(); scrollTo({ top: s.offsetTop, behavior: reduce ? 'auto' : 'smooth' }); };
-  li.appendChild(a); rail.appendChild(li);
-});
-const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .2 });
-document.querySelectorAll('.copy').forEach(c => io.observe(c));
-
-if (window.THREE) init();
-
-async function init() {
-  const T = THREE, breathe = () => new Promise(r => setTimeout(r, 0)); // yield between heavy steps so the page stays responsive while loading
-  await breathe();
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), range = (t, a, b) => clamp((t - a) / (b - a));
-  const ease = x => x * x * (3 - 2 * x), lerp = (a, b, k) => a + (b - a) * k, V = (x, y, z) => new T.Vector3(x, y, z);
-  let rs = 20240917; const rand = () => (rs = (Math.imul(rs, 1664525) + 1013904223) >>> 0) / 4294967296;
-
-  // ---------- noise ----------
-  function hash(i, j, k) { let h = Math.imul(i, 374761393) ^ Math.imul(j, 668265263) ^ Math.imul(k, 1274126177);
-    h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
-  const sm = t => t * t * (3 - 2 * t);
-  function noise3(x, y, z) { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), u = sm(x - i), v = sm(y - j), w = sm(z - k);
-    return lerp(lerp(lerp(hash(i, j, k), hash(i + 1, j, k), u), lerp(hash(i, j + 1, k), hash(i + 1, j + 1, k), u), v),
-                lerp(lerp(hash(i, j, k + 1), hash(i + 1, j, k + 1), u), lerp(hash(i, j + 1, k + 1), hash(i + 1, j + 1, k + 1), u), v), w); }
-  function noise2p(x, y, px, py) { const i = Math.floor(x), j = Math.floor(y), u = sm(x - i), v = sm(y - j), m = (a, p) => ((a % p) + p) % p, h = (a, b) => hash(m(a, px), m(b, py), 7);
-    return lerp(lerp(h(i, j), h(i + 1, j), u), lerp(h(i, j + 1), h(i + 1, j + 1), u), v); }
-  function fbm2(u, v, px, py, o) { let s = 0, a = .5, f = 1; for (let n = 0; n < o; n++) { s += a * noise2p(u * px * f, v * py * f, px * f, py * f); a *= .5; f *= 2; } return s / (1 - Math.pow(.5, o)); }
-
-  // ---------- renderer ----------
-  const canvas = document.getElementById('scene');
-  const R = new T.WebGLRenderer({ canvas, antialias: !lite, powerPreference: 'high-performance' });
-  R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .9;
-  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-  const scene = new T.Scene(); scene.fog = new T.FogExp2(0xe9ece6, .04);
-  const camera = new T.PerspectiveCamera(40, 1, .01, 600);
-  const ANISO = Math.min(8, R.capabilities.getMaxAnisotropy());
-
-  // ---------- procedural textures ----------
-  const rgb = h => [(h >> 16) & 255, (h >> 8) & 255, h & 255], mix = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
-  function paint(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), d = g.createImageData(w, h), D = d.data;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = (y * w + x) * 4, r = fn(x / w, y / h); D[o] = r[0]; D[o + 1] = r[1]; D[o + 2] = r[2]; D[o + 3] = 255; }
-    g.putImageData(d, 0, 0); return c; }
-  function tex(c, rx = 1, ry = 1, color = true) { const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry);
-    if (color) t.colorSpace = T.SRGBColorSpace; t.anisotropy = ANISO; return t; }
-  const weave = (W, base, dark, size = 512) => paint(size, size, (u, v) => { const X = u * W, Y = v * W, cx = Math.floor(X), cy = Math.floor(Y), over = (cx + cy) & 1;
-    const s = over ? Math.sin((X - cx) * Math.PI) : Math.sin((Y - cy) * Math.PI); return mix(dark, base, (.3 + .7 * s) * (.8 + .3 * noise2p(u * 64, v * 64, 64, 64))); });
-  const concC = paint(512, 512, (u, v) => mix(rgb(0x8c877e), rgb(0xc4beb2), fbm2(u, v, 8, 8, 5) * .8 + noise2p(u * 256, v * 256, 256, 256) * .2));
-  const floorC = paint(512, 512, (u, v) => mix(rgb(0xd6d2c8), rgb(0xebe8e0), fbm2(u, v, 4, 4, 5) * .8 + noise2p(u * 200, v * 200, 200, 200) * .2));
-  await breathe();
-  const corrC = paint(256, 32, (u, v) => { const s = .5 + .5 * Math.sin(u * Math.PI * 16), k = (.8 + .2 * s) * (.9 + .1 * noise2p(u * 32, v * 4, 32, 4)) * 255; return [k, k, k]; });
-  const plankC = paint(256, 256, (u, v) => { const pl = Math.floor(v * 8); let c = mix(rgb(0x6a4c30), rgb(0xa8845e), fbm2(u, v, 2, 32, 4) * (.7 + .3 * hash(pl, 1, 1))); return (v * 8) % 1 < .05 ? c.map(x => x * .45) : c; });
-  const juteC = weave(48, rgb(0xc29f6e), rgb(0x8e7046));
-  await breathe();
-
-  // ---------- geometry helpers ----------
-  function weldNormals(g) { g.computeVertexNormals(); const p = g.attributes.position, n = g.attributes.normal, map = new Map();
-    for (let i = 0; i < p.count; i++) { const k = p.getX(i).toFixed(4) + ',' + p.getY(i).toFixed(4) + ',' + p.getZ(i).toFixed(4); (map.get(k) || map.set(k, []).get(k)).push(i); }
-    for (const ids of map.values()) if (ids.length > 1) { const s = V(0, 0, 0); ids.forEach(i => s.add(V(n.getX(i), n.getY(i), n.getZ(i)))); s.normalize(); ids.forEach(i => n.setXYZ(i, s.x, s.y, s.z)); }
-    return g; }
-  const shadow = (o, c = true, r = true) => { o.castShadow = c; o.receiveShadow = r; return o; };
-  const M = o => new T.MeshStandardMaterial(o);
-  const group = () => { const g = new T.Group(); scene.add(g); return g; };
-  const Z = { rain: group(), port: group() }; // zones; only the one the camera can see is drawn
-  const _m = new T.Matrix4(), _q = new T.Quaternion(), _q2 = new T.Quaternion(), _e = new T.Euler(), _s = V(1, 1, 1), _p = V(0, 0, 0);
-
-  // ---------- daylight: sky dome, sun, sky/ground fill, bright environment ----------
-  const skyU = { top: { value: new T.Color(0xa9c4dc) }, horizon: { value: new T.Color(0xe9ece6) } };
-  scene.add(new T.Mesh(new T.SphereGeometry(500, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, uniforms: skyU,
-    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: 'uniform vec3 top, horizon; varying vec3 vP; void main(){ float h = normalize(vP).y; gl_FragColor = vec4(mix(horizon, top, pow(clamp(h, 0., 1.), .55)), 1.); }' })));
-  const hemi = new T.HemisphereLight(0xd6e6ff, 0x6b5a3f, 1);
-  const sun = new T.DirectionalLight(0xfff3df, 3.2);
-  sun.castShadow = true; const SM = lite ? 1024 : 2048; sun.shadow.mapSize.set(SM, SM); sun.shadow.bias = -.0003; sun.shadow.normalBias = .015; sun.shadow.radius = 4;
-  scene.add(hemi, sun, sun.target);
-  { const env = new T.Scene(), eg = new T.BoxGeometry(1, 1, 1);
-    env.add(new T.Mesh(new T.BoxGeometry(30, 30, 30), new T.MeshBasicMaterial({ color: new T.Color(.75, .82, .9), side: T.BackSide })));
-    const panel = (c, x, y, z, sx, sy, sz) => { const m = new T.Mesh(eg, new T.MeshBasicMaterial({ color: c })); m.position.set(x, y, z); m.scale.set(sx, sy, sz); env.add(m); };
-    panel(new T.Color(6, 5.6, 5), -6, 13, 6, 6, .2, 6); panel(new T.Color(.45, .38, .28), 0, -14, 0, 30, .2, 30);
-    scene.environment = new T.PMREMGenerator(R).fromScene(env, .04).texture; }
-
-  // ---------- ground: glass floor for the rain; concrete quay at the port ----------
-  // glass floor: a mirrored copy of the spices below y = 0 seen through a clear, slightly tinted glass sheet, plus soft contact shadows
-  const glass = new T.Mesh(new T.CircleGeometry(8, 96), new T.MeshPhysicalMaterial({ color: 0xf1f4f4, transparent: true, opacity: .62, roughness: .04, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, depthWrite: false }));
-  glass.rotation.x = -Math.PI / 2; glass.renderOrder = 1; Z.rain.add(glass);
-  const contact = new T.Mesh(new T.CircleGeometry(8, 96), new T.ShadowMaterial({ opacity: .22, depthWrite: false })); contact.rotation.x = -Math.PI / 2; contact.position.y = .0002; contact.receiveShadow = true; contact.renderOrder = 2; Z.rain.add(contact);
-  const mirror = new T.Group(); mirror.scale.y = -1; Z.rain.add(mirror); // reflection: y → -y
-  const concMat = M({ map: tex(concC, 12, 14), bumpMap: tex(concC, 12, 14, false), bumpScale: .08, roughness: .9 });
-  const quay = shadow(new T.Mesh(new T.PlaneGeometry(60, 70), concMat), false); quay.rotation.x = -Math.PI / 2; quay.position.set(72, .006, 0); Z.port.add(quay);
-
-  // ---------- product specimens: real photographs ----------
-  // Individual pods and peppercorns cut out of two Wikimedia Commons photos (credits in the footer and README),
-  // packed into atlases. Each entry is [u, v, width, height] in atlas space (v from the top).
-  const ATLAS = {"pod":[[0.06094,0.0332,0.07812,0.18359],[0.25885,0.0332,0.08229,0.18359],[0.85833,0.02539,0.08333,0.19922],[0.46146,0.27734,0.07708,0.19531],[0.65573,0.26107,0.08854,0.22786],[0.85052,0.27539,0.09896,0.19922],[0.46458,0.52734,0.07083,0.19531],[0.65938,0.52799,0.08125,0.19401],[0.86667,0.52148,0.06667,0.20703],[0.05937,0.76367,0.08125,0.22266],[0.25521,0.79036,0.08958,0.16927],[0.45885,0.79492,0.08229,0.16016],[0.8599,0.77865,0.08021,0.19271]],"pep":[[0.02604,0.03776,0.19792,0.17448],[0.28516,0.03906,0.17969,0.17188],[0.53776,0.02604,0.17448,0.19792],[0.77734,0.02995,0.19531,0.1901],[0.27604,0.27865,0.19792,0.19271],[0.52474,0.28125,0.20052,0.1875],[0.76042,0.28255,0.22917,0.1849],[0.01953,0.52734,0.21094,0.19531],[0.28125,0.53125,0.1875,0.1875],[0.52474,0.54036,0.20052,0.16927],[0.77214,0.51823,0.20573,0.21354],[0.02474,0.79297,0.20052,0.16406]]};
-  const ATLAS_PX = { pod: [960, 768], pep: [384, 384] };
-  const aspectOf = (kind, r) => r[2] * ATLAS_PX[kind][0] / (r[3] * ATLAS_PX[kind][1]);
-  const texLoader = new T.TextureLoader(), atlasTex = {};
-  for (const [k, f] of [['pod', 'assets/cardamom.png'], ['pep', 'assets/pepper.png']]) { const t = texLoader.load(f); t.colorSpace = T.SRGBColorSpace; t.anisotropy = ANISO; atlasTex[k] = t; }
-  // camera-facing photo sprites, one draw call per kind: per instance position, in-plane rotation, size and atlas rect
-  function spriteMesh(kind, n, reflection) {
-    const base = new T.PlaneGeometry(1, 1), g = new T.InstancedBufferGeometry();
-    g.index = base.index; g.setAttribute('position', base.attributes.position); g.setAttribute('uv', base.attributes.uv);
-    const attrs = {}; for (const [name, size] of [['iPos', 3], ['iRS', 3], ['iUV', 4]]) { attrs[name] = new T.InstancedBufferAttribute(new Float32Array(n * size), size); attrs[name].setUsage(T.DynamicDrawUsage); g.setAttribute(name, attrs[name]); }
-    g.instanceCount = n;
-    const mat = new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { map: { value: atlasTex[kind] }, uMirror: { value: reflection ? -1 : 1 }, uGain: { value: reflection ? .6 : 1.16 } },
-      vertexShader: `attribute vec3 iPos; attribute vec3 iRS; attribute vec4 iUV; uniform float uMirror; varying vec2 vUv;
-        void main() { vec4 mv = modelViewMatrix * vec4(iPos, 1.); vec2 p = position.xy * iRS.yz; float c = cos(iRS.x), s = sin(iRS.x);
-          p = vec2(c * p.x - s * p.y, s * p.x + c * p.y); p.y *= uMirror; mv.xy += p; gl_Position = projectionMatrix * mv;
-          vUv = vec2(iUV.x + uv.x * iUV.z, 1. - (iUV.y + (1. - uv.y) * iUV.w)); }`,
-      fragmentShader: `uniform sampler2D map; uniform float uGain; varying vec2 vUv;
-        void main() { vec4 c = texture2D(map, vUv); if (c.a < .5) discard; gl_FragColor = vec4(c.rgb * uGain, 1.); }` });
-    const m = new T.Mesh(g, mat); m.frustumCulled = false; m.userData = attrs; return m;
-  }
-  await breathe();
-  await breathe();
-
-  // ---------- hero: true-scale slow-motion rain of peppercorns (≈5 mm) and cardamom pods (≈14 × 7.5 mm) onto a glass floor ----------
-  // Each piece falls under slow-motion gravity, hits the glass, bounces a few times with damping, slides and settles
-  // (pods roll onto their side). The oldest settled pieces quietly shrink away and fall again, so the floor stays tidy.
-  const PF = lite ? 80 : 160, PR = lite ? 170 : 340, KF = lite ? 35 : 70, KR = lite ? 60 : 120, G = .045, SR = .17; // falling / resting counts, gravity, spread radius
-  const rainPep = spriteMesh('pep', PF + PR, false), rainPod = spriteMesh('pod', KF + KR, false);
-  const reflPep = spriteMesh('pep', PF + PR, true), reflPod = spriteMesh('pod', KF + KR, true);
-  reflPep.geometry = rainPep.geometry.clone(); reflPod.geometry = rainPod.geometry.clone(); // same attribute buffers, separate draw
-  for (const [r, m] of [[reflPep, rainPep], [reflPod, rainPod]]) for (const k of ['iPos', 'iRS', 'iUV']) r.geometry.setAttribute(k, m.userData[k]);
-  Z.rain.add(rainPep, rainPod); mirror.add(reflPep, reflPod); mirror.visible = !lite;
-  // soft contact shadows on the glass (sprites cannot cast real shadows)
-  const blobC = document.createElement('canvas'); blobC.width = blobC.height = 64; { const g = blobC.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
-  const blobGeo = new T.PlaneGeometry(1, 1); blobGeo.rotateX(-Math.PI / 2);
-  const blobs = new T.InstancedMesh(blobGeo, new T.MeshBasicMaterial({ map: new T.CanvasTexture(blobC), transparent: true, depthWrite: false }), PF + PR + KF + KR);
-  blobs.frustumCulled = false; blobs.renderOrder = 3; Z.rain.add(blobs);
-  const pieces = [], restQ = [], CAP = PR + KR;
-  const placeXZ = P => { let a, r; do { a = rand() * 6.28; r = Math.sqrt(rand()) * SR; } while (Math.sin(a) * r > .07 || (innerWidth >= 760 && Math.cos(a) * r < -.03)); P.x = Math.cos(a) * r; P.z = Math.sin(a) * r; }; // keep clear of the lens
-  const fallFromTop = P => { placeXZ(P); P.y = .3 + rand() * .35; P.vx = P.vz = 0; P.vy = -.02 - rand() * .03; P.st = 'fall'; P.tv = 0;
-    P.ang = rand() * 6.28; P.spin = (rand() - .5) * 2; };
-  const settle = P => { P.st = 'rest'; P.vy = 0; P.y = (P.pod ? P.w : P.h) / 2; // pods come to rest lying on their side
-    P.angR = P.pod ? Math.PI / 2 * (rand() < .5 ? 1 : -1) + (rand() - .5) * .25 : P.ang; restQ.push(P);
-    if (restQ.length > CAP) { const old = restQ.shift(); old.st = 'vanish'; old.tv = 0; } };
-  for (const [pod, nF, nR] of [[false, PF, PR], [true, KF, KR]]) for (let i = 0; i < nF + nR; i++) {
-    const kind = pod ? 'pod' : 'pep', list = ATLAS[kind], r = list[Math.floor(rand() * list.length)], sc = .9 + rand() * .2;
-    const P = { pod, k: i, sc, h: (pod ? .0145 : .0049) * sc }; P.w = P.h * aspectOf(kind, r); fallFromTop(P);
-    (pod ? rainPod : rainPep).userData.iUV.setXYZW(i, r[0], r[1], r[2], r[3]);
-    if (i >= nF) { placeXZ(P); P.x *= 1.25; P.z *= 1.25; settle(P); P.ang = P.angR; P.vx = P.vz = 0; }
-    else P.y = .015 + rand() * .6; // spread over the full height so rain is visible from the first frame
-    pieces.push(P); }
-  for (let i = restQ.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [restQ[i], restQ[j]] = [restQ[j], restQ[i]]; } // mixed ages
-  await breathe();
-
-  // showcase: a random falling piece (peppercorn or pod) is drawn toward the lens, turns, and returns to the rain.
-  // While it is close, a high-detail copy stands in for its low-poly instance.
-  const show = { phase: 'idle', t0: 0, wait: 3, dr: null, from: V(0, 0, 0), force: false }, _dir = V(0, 0, 0), _tgt = V(0, 0, 0);
-  let focusNow = 1, cardState = '', sceneReady = false; // clicks before the timeline exists are ignored
-  const inspect = document.getElementById('inspect');
-  const CARDS = {
-    idle: '<small>Inspection</small><b>Tap the falling spices</b><p>Click or tap anywhere on the scene to pull a peppercorn or a cardamom pod in for a closer look.</p>',
-    pod: '<small>Inspecting</small><b>Green cardamom</b><dl><dt>Grade</dt><dd>7–8 mm</dd><dt>Colour</dt><dd>Deep green</dd><dt>Moisture</dt><dd>≤ 10 %</dd><dt>Cured</dt><dd>45–50 °C</dd></dl>',
-    pep: '<small>Inspecting</small><b>Black pepper, whole</b><dl><dt>Process</dt><dd>Sun-dried, cleaned</dd><dt>Grade</dt><dd>To your specification</dd><dt>Moisture</dt><dd>≤ 12 % typical</dd></dl>' };
-  addEventListener('click', e => { if (sceneReady && cur < .3 && show.phase === 'idle' && !(e.target instanceof Element && e.target.closest('a,button,input,select,textarea,label,.copy,#inspect,header'))) show.force = true; });
-
-  // ---------- port: container being stuffed (x-ray while loading), yard stacks ----------
-  const PORT = V(60, 0, 0), CL = 6.06, CH = 2.59, CW = 2.44;
-  const corr = (rx, color) => M({ map: tex(corrC, rx, 1), bumpMap: tex(corrC, rx, 1, false), bumpScale: .12, color, roughness: .68, metalness: .2 });
-  const red = 0x9a3a2a, wallMat = corr(2.6, red), endMat = corr(1, red), frameMat = M({ color: 0x6a2a1e, roughness: .6, metalness: .4 });
-  const decalMat = new T.MeshStandardMaterial({ transparent: true, roughness: .7, polygonOffset: true, polygonOffsetFactor: -2 });
-  const cont = new T.Group(); cont.position.copy(PORT); Z.port.add(cont);
-  const add = (g, m, x, y, z, parent = cont) => { const o = shadow(new T.Mesh(g, m)); o.position.set(x, y, z); parent.add(o); return o; };
-  add(new T.BoxGeometry(CL, .16, CW), M({ map: tex(plankC, 1, 4), roughness: .85 }), 0, .08, 0);
-  add(new T.BoxGeometry(CL, .04, CW), wallMat, 0, CH - .02, 0);
-  add(new T.BoxGeometry(CL, CH, .04), wallMat, 0, CH / 2, CW / 2 - .02);
-  add(new T.BoxGeometry(CL, CH, .04), wallMat, 0, CH / 2, -CW / 2 + .02);
-  add(new T.BoxGeometry(.04, CH, CW), endMat, -CL / 2 + .02, CH / 2, 0);
-  for (const [x, z] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) add(new T.BoxGeometry(.14, CH, .14), frameMat, x * (CL / 2 - .07), CH / 2, z * (CW / 2 - .07));
-  for (const y of [.07, CH - .07]) for (const z of [-1, 1]) add(new T.BoxGeometry(CL, .14, .12), frameMat, 0, y, z * (CW / 2 - .06));
-  add(new T.BoxGeometry(.16, .22, CW), frameMat, CL / 2 - .08, CH - .11, 0); add(new T.BoxGeometry(.16, .14, CW), frameMat, CL / 2 - .08, .07, 0);
-  { const c = document.createElement('canvas'); c.width = 1024; c.height = 320; const g = c.getContext('2d'); g.fillStyle = '#efe9df';
-    g.font = '600 92px "Helvetica Neue",Arial,sans-serif'; g.fillText('PLXU 204718 5', 20, 110); g.font = '500 64px "Helvetica Neue",Arial,sans-serif'; g.fillText('22G1', 20, 200);
-    g.font = '500 34px "Helvetica Neue",Arial,sans-serif'; g.fillText('MAX GROSS  30,480 KG   TARE  2,200 KG', 20, 280);
-    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace;
-    decalMat.map = t; const decal = new T.Mesh(new T.PlaneGeometry(2.2, .69), decalMat);
-    decal.position.set(CL / 2 - 1.45, CH - .62, CW / 2 + .012); cont.add(decal); }
-  const doorMat = corr(.5, red), barMat = M({ color: 0x9a9a96, metalness: .8, roughness: .35 });
-  const skins = [wallMat, endMat, doorMat]; skins.forEach(m => { m.transparent = true; m.side = T.DoubleSide; });
-  const edges = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(CL, CH, CW)), new T.LineBasicMaterial({ color: 0xb8862a, transparent: true, opacity: 0, depthWrite: false }));
-  edges.position.y = CH / 2; cont.add(edges);
-  const doors = [1, -1].map(side => { const pivot = new T.Group(); pivot.position.set(CL / 2, 0, side * (CW / 2 - .02)); cont.add(pivot);
-    add(new T.BoxGeometry(.05, CH - .3, CW / 2 - .03), doorMat, 0, CH / 2, -side * (CW / 4 - .01), pivot);
-    for (const z of [.28, .78]) add(new T.CylinderGeometry(.016, .016, CH - .4, 8), barMat, .045, CH / 2, -side * z, pivot);
-    return { pivot, side }; });
-  cont.traverse(o => { if (o.isMesh && skins.includes(o.material)) o.castShadow = false; });
-  add(new T.BoxGeometry(1.9, .14, 1.3), M({ map: tex(plankC, 1, 2), roughness: .9 }), 4.75, .07, 2.1);
-  const juteMat = M({ map: tex(juteC, 1, 1), bumpMap: tex(juteC, 1, 1, false), bumpScale: .15, roughness: 1 });
-  const stencil = lines => { const c = document.createElement('canvas'); c.width = 512; c.height = 320; const g = c.getContext('2d'); g.drawImage(juteC, 0, 0, 512, 320);
-    g.fillStyle = 'rgba(32,22,16,.8)'; g.textAlign = 'center'; g.font = '700 44px "Courier New",monospace'; g.fillText(lines[0], 256, 118);
-    g.font = '700 30px "Courier New",monospace'; g.fillText(lines[1], 256, 172); g.fillText(lines[2], 256, 212);
-    g.font = '700 22px "Courier New",monospace'; g.fillText('PORTLANCE EXPORTS', 256, 266); return tex(c); };
-  const stencils = { pepper: stencil(['BLACK PEPPER', 'WHOLE · SUN DRIED', 'NET WT 25 KG']), cardamom: stencil(['GREEN CARDAMOM', '7-8 MM DEEP GREEN', 'NET WT 25 KG']) };
-  const juteTops = ['pepper', 'cardamom'].map(c => M({ map: stencils[c], bumpMap: tex(juteC, 1, 1, false), bumpScale: .15, roughness: 1 })); // sacks alternate the two products
-  const sackGeo = new T.BoxGeometry(1, 1, 1, 10, 6, 8);
-  { const p = sackGeo.attributes.position, v = V(0, 0, 0); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = v.clone().normalize().multiplyScalar(.62); v.lerp(n, .55);
-      p.setXYZ(i, v.x * .9, v.y * .3, v.z * .55); } weldNormals(sackGeo); }
-  const sacks = [];
-  for (let i = 0; i < 24; i++) { const s = shadow(new T.Mesh(sackGeo, [juteMat, juteMat, juteTops[i % 2], juteMat, juteMat, juteMat])); cont.add(s);
-    const slot = 23 - i, L = Math.floor(slot / 6), j = slot % 6, L2 = Math.floor(i / 6), j2 = i % 6;
-    sacks.push({ s, i, yaw: (rand() - .5) * .12, from: V(4.3 + (j % 2) * .9, .29 + L * .27, 1.62 + Math.floor(j / 2) * .48), to: V(2.5 - Math.floor(j2 / 2) * .6, .31 + L2 * .27, (j2 % 2 ? 1 : -1) * .52) }); }
-  const yardMat = M({ map: tex(corrC, 2.6, 1), bumpMap: tex(corrC, 2.6, 1, false), bumpScale: .3, roughness: .6, metalness: .3 });
-  const cols = [0x9a3a2a, 0x2f4f6e, 0x4a6e55, 0xb08a3a, 0x7a7e86, 0x8a3c4a, 0x3d6a8e].map(c => new T.Color(c)), slots = [];
-  for (const z of [-9, -11.6, -14.2, -16.8, -19.4]) for (const x of [44, 50.5, 57, 63.5, 70, 76.5, 83]) { const h = 1 + Math.floor(rand() * 4); for (let y = 0; y < h; y++) slots.push([x, y * 2.6 + 1.3, z]); }
-  const yard = shadow(new T.InstancedMesh(new T.BoxGeometry(CL, CH, CW), yardMat, slots.length));
-  slots.forEach(([x, y, z], i) => { yard.setMatrixAt(i, _m.makeTranslation(x, y, z)); yard.setColorAt(i, cols[Math.floor(rand() * cols.length)]); }); Z.port.add(yard);
-  for (const [x, z] of [[47, 5], [68, -5.5], [86, 5.5]]) { add(new T.CylinderGeometry(.14, .2, 22, 10), barMat, x, 11, z, Z.port); add(new T.BoxGeometry(1.6, .3, .6), barMat, x, 22, z, Z.port); }
-  await breathe();
-
-
-  // ---------- post-processing: depth of field (capped), soft vignette, grain; tone mapping happens here ----------
-  const rt = new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType, samples: (R.capabilities.isWebGL2 && !lite) ? 4 : 0 });
-  rt.depthTexture = new T.DepthTexture(1, 1); rt.depthTexture.type = T.UnsignedIntType;
-  const post = new T.ShaderMaterial({
-    uniforms: { tColor: { value: rt.texture }, tDepth: { value: rt.depthTexture }, texel: { value: new T.Vector2() }, near: { value: camera.near }, far: { value: camera.far },
-      focus: { value: 1 }, aperture: { value: 10 }, maxBlur: { value: 10 }, time: { value: 0 } },
-    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
-    fragmentShader: `
-      uniform sampler2D tColor, tDepth; uniform vec2 texel; uniform float near, far, focus, aperture, maxBlur, time; varying vec2 vUv;
-      float lin(float d) { return near * far / (far - d * (far - near)); }
-      float coc(float z) { return clamp(abs(z - focus) / z * aperture, 0., maxBlur); }
-      void main() {
-        float cd = lin(texture2D(tDepth, vUv).r), cs = coc(cd);
-        vec3 col = texture2D(tColor, vUv).rgb; float tot = 1., r = 1.;
-        for (int i = 0; i < 64; i++) {               // golden-angle gather, capped at 64 samples
-          if (r >= maxBlur) break;
-          float a = float(i) * 2.39996323; vec2 tc = vUv + vec2(cos(a), sin(a)) * texel * r;
-          vec3 sc = texture2D(tColor, tc).rgb; float sd = lin(texture2D(tDepth, tc).r), ss = coc(sd);
-          if (sd > cd) ss = clamp(ss, 0., cs * 2.);
-          col += mix(col / tot, sc, smoothstep(r - .5, r + .5, ss)); tot += 1.; r += 1.15 / r;
-        }
-        col /= tot;
-        vec2 q = vUv - .5; col *= 1. - dot(q, q) * .12;
-        gl_FragColor = vec4(col, 1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-    depthTest: false, depthWrite: false });
-  const postScene = new T.Scene(), postCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new T.Mesh(new T.PlaneGeometry(2, 2), post);
-  quad.frustumCulled = false; postScene.add(quad);
-
-  // ---------- timeline: one camera keyframe per section ----------
-  const K = [[V(0, .052, .23), V(0, .036, 0)], [V(67.8, 2.2, 5.6), V(62.4, 1.2, .5)], [V(71, 7.5, 14), V(61, .6, -2.5)]];
-  const ATM = [ // t, horizon, sky top, sun colour, sun intensity, sky fill, fog density, shadow extent, lens aperture
-    [0, 0xeceae4, 0xdedcd5, 0xfff6ea, 3, 1, .06, .35, 16], [.45, 0xeceae4, 0xdedcd5, 0xfff6ea, 3, 1, .06, .35, 14],
-    [1, 0xe6ebef, 0xa3c0da, 0xfff6ea, 3.3, 1, .02, 7, 4], [2.4, 0xe2e9f0, 0x9dbcd8, 0xfff6ea, 3.3, 1.05, .012, 16, 2]];
-  const cA = new T.Color(), cB = new T.Color(), camLook = V(0, 0, 0);
-  let target = 0, cur = 0, W = 1, H = 1, mobile = false, extent = 0;
-  const read = () => { target = scrollY / innerHeight; };
-  addEventListener('scroll', read, { passive: true });
-  const QUALITY = lite ? [[1.25, 0], [1, 0], [.8, 0]] : [[1.5, 10], [1.25, 8], [1, 6], [.8, 0]]; let qi = 0; // [max pixel ratio, max blur px]
-  function resize() { W = innerWidth; H = innerHeight; mobile = W < 760; R.setPixelRatio(Math.min(devicePixelRatio, QUALITY[qi][0])); R.setSize(W, H, false);
-    const pr = R.getPixelRatio(); rt.setSize(W * pr, H * pr); post.uniforms.texel.value.set(1 / (W * pr), 1 / (H * pr)); post.uniforms.maxBlur.value = QUALITY[qi][1] * (mobile ? .6 : 1);
-    camera.aspect = W / H; camera.fov = W < H ? 52 : 38; camera.updateProjectionMatrix(); }
-  addEventListener('resize', resize); resize(); read(); cur = target; sceneReady = true;
-
-  function update(t, time, dt) {
-    const i = Math.min(Math.floor(t), K.length - 2), k = i === 0 ? ease(range(t, .42, .58)) : ease(clamp(t - i)), a = K[i], b = K[i + 1]; // glass → port is a quick cut, hidden by the fade below
-    camera.position.lerpVectors(a[0], b[0], k); camLook.lerpVectors(a[1], b[1], k);
-    const d = camera.position.distanceTo(camLook);
-    camera.lookAt(camLook);
-    if (mobile) camera.setViewOffset(W, H, 0, H * .28, W, H); else camera.setViewOffset(W, H, -W * .22, 0, W, H);
-    Z.rain.visible = t < .6; Z.port.visible = t > .4;
-
-    let s = 0; while (s < ATM.length - 2 && t > ATM[s + 1][0]) s++;
-    const A = ATM[s], B = ATM[s + 1], q = clamp((t - A[0]) / (B[0] - A[0]));
-    skyU.horizon.value.copy(cA.setHex(A[1])).lerp(cB.setHex(B[1]), q); skyU.top.value.copy(cA.setHex(A[2])).lerp(cB.setHex(B[2]), q);
-    if (isDark()) { skyU.horizon.value.multiplyScalar(.075); skyU.top.value.multiplyScalar(.04); } // dark theme: night studio
-    glass.material.color.setHex(isDark() ? 0x16150f : 0xf1f4f4);
-    scene.fog.color.copy(skyU.horizon.value); scene.fog.density = lerp(A[6], B[6], q);
-    sun.color.copy(cA.setHex(A[3])).lerp(cB.setHex(B[3]), q); sun.intensity = lerp(A[4], B[4], q); hemi.intensity = lerp(A[5], B[5], q);
-    if (isDark()) { sun.intensity *= .45; hemi.intensity *= .3; } // dark theme: lower light so floors don't glow against the dark page
-    sun.target.position.copy(camLook); sun.position.copy(camLook).add(V(-4, 9, 5));
-    post.uniforms.focus.value = d; post.uniforms.aperture.value = lerp(A[8], B[8], q);
-    const ext = lerp(A[7], B[7], q); if (Math.abs(ext - extent) > .01) { extent = ext; Object.assign(sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: .5, far: ext * 6 + 14 }); sun.shadow.camera.updateProjectionMatrix(); }
-
-    if (Z.rain.visible) { // slow-motion rain with bounces on the glass
-      const step = Math.min(dt, .05);
-      // showcase timing: out 3.2 s, hold 3.6 s, back 3.2 s, then a random pause; only while the hero view is on screen
-      if (show.phase === 'idle' && t < .3 && (show.force || time - show.t0 > show.wait)) { show.force = false;
-        const wantPod = rand() < .5, cands = pieces.filter(P => P.st === 'fall' && P.pod === wantPod && P.y > .05 && P.y < .14 && P.z > -.08 && P.z < .05 && Math.abs(P.x) < .06);
-        if (cands.length) { show.dr = cands[Math.floor(rand() * cands.length)]; show.from.set(show.dr.x, show.dr.y, show.dr.z); show.phase = 'move'; show.t0 = time; }
-      }
-      let sk = 0, sp = null;
-      if (show.phase === 'move') { const e = time - show.t0;
-        if (e > 10 || t > .4) { show.phase = 'idle'; show.t0 = time; show.wait = 6 + rand() * 4; show.dr = null; }
-        else { sk = e < 3.2 ? ease(e / 3.2) : e < 6.8 ? 1 : 1 - ease((e - 6.8) / 3.2);
-          camera.getWorldDirection(_dir); _tgt.copy(camera.position).addScaledVector(_dir, show.dr.pod ? .075 : .028);
-          sp = show.dr; } }
-      const counts = [0, 0]; let bi = 0;
-      for (const P of pieces) {
-        if (P === sp) { _p.lerpVectors(show.from, _tgt, sk); P.ang += P.spin * .25 * step; }
-        else {
-          if (P.st === 'fall') {
-            P.vy -= G * step; P.x += P.vx * step; P.y += P.vy * step; P.z += P.vz * step; P.ang += P.spin * step;
-            const r = P.pod ? lerp(P.w, P.h, Math.abs(Math.cos(P.ang))) / 2 : P.h / 2;
-            if (P.y < r) { const hit = -P.vy; P.y = r;
-              if (hit < .025) { settle(P); P.vx *= .4; P.vz *= .4; }
-              else { P.vy = hit * (P.pod ? .3 : .42); P.vx += (rand() - .5) * hit * .7; P.vz += (rand() - .5) * hit * .7; // bounce: lose energy, kick sideways, tumble
-                P.spin = (rand() - .5) * hit * 70; } }
-          } else if (P.st === 'rest') {
-            const f = Math.exp(-5 * step); P.vx *= f; P.vz *= f; P.x += P.vx * step; P.z += P.vz * step; P.ang += (P.angR - P.ang) * (1 - Math.exp(-8 * step));
-          } else { P.tv += step; if (P.tv > .6) fallFromTop(P); }
-          _p.set(P.x, P.y, P.z);
-        }
-        const k = counts[+P.pod]++, A = (P.pod ? rainPod : rainPep).userData, scl = P.st === 'vanish' ? 1 - ease(clamp(P.tv / .6)) : 1;
-        A.iPos.setXYZ(k, _p.x, _p.y, _p.z); A.iRS.setXYZ(k, P.ang, P.w * scl, P.h * scl);
-        const bs = Math.max(P.w, P.h) * 1.15 * scl * clamp(1 - (_p.y - P.h / 2) / .04); // contact shadow fades as the piece rises
-        blobs.setMatrixAt(bi++, _m.compose(_p.set(_p.x, .0004, _p.z), _q.identity(), _s.set(bs + 1e-6, 1, bs * .6 + 1e-6)));
-      }
-      const cs = t > .3 ? 'off' : sp ? (sp.pod ? 'pod' : 'pep') : 'idle';
-      if (cs !== cardState) { cardState = cs; inspect.classList.toggle('off', cs === 'off'); if (cs !== 'off') inspect.innerHTML = CARDS[cs]; inspect.classList.toggle('idle', cs === 'idle'); }
-      focusNow = sp ? camera.position.distanceTo(_p.lerpVectors(show.from, _tgt, sk)) : focusNow + (d - focusNow) * (1 - Math.exp(-dt * 4)); // lens locks onto the showcased piece, then eases back
-      if (t < .5) post.uniforms.focus.value = lerp(focusNow, d, range(t, .1, .5));
-      for (const m of [rainPep, rainPod]) { m.userData.iPos.needsUpdate = m.userData.iRS.needsUpdate = true; } blobs.instanceMatrix.needsUpdate = true;
-    }
-    if (!Z.rain.visible && cardState !== 'off') { cardState = 'off'; inspect.classList.add('off'); }
-    if (Z.port.visible) {
-      for (const o of sacks) { const u = range(t, .6 + o.i * .03, .72 + o.i * .03); // each sack leaves the pallet and is set down in place
-        if (u <= 0) { o.s.position.copy(o.from); o.s.rotation.set(0, o.yaw, 0); }
-        else { o.s.position.copy(o.to); o.s.position.y += (1 - ease(u)) * .22; o.s.rotation.set(0, Math.PI / 2 + o.yaw, 0); } }
-      const shut = ease(range(t, 1.45, 1.85)); for (const D of doors) D.pivot.rotation.y = D.side * lerp(-1.78, 0, shut);
-      const xr = ease(range(t, .35, .6)) * (1 - ease(range(t, 1.75, 1.98)));
-      for (const m of skins) { m.opacity = 1 - xr * .8; m.depthWrite = xr < .02; }
-      decalMat.opacity = 1 - xr * .75; edges.material.opacity = xr * .4;
-    }
-  }
-
-  // ---------- render loop: warm-up, pause when covered, adaptive quality ----------
-  const clock = new T.Clock(), links = [...rail.querySelectorAll('a')];
-  const draw = () => { R.setRenderTarget(rt); R.render(scene, camera); R.setRenderTarget(null); R.render(postScene, postCam); };
-  let lastFade = -1, warm = 0, onScreen = true, lastNow = 0, ema = 16, slowFrames = 0, railIdx = -1, railPast = -1;
-  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(document.getElementById('journey-wrap'));
-  (function loop(now) {
-    requestAnimationFrame(loop);
-    if (warm < K.length) { update(warm, 0, 0); draw(); if (++warm === K.length) canvas.classList.add('ready'); return; } // pre-render each section once
-    if (!onScreen) { lastNow = now; return; } // the 3D is fully covered by the solid sections: skip all work
-    const dt = Math.min(.1, (now - lastNow) / 1000 || .016); lastNow = now;
-    cur = reduce ? target : cur + (target - cur) * (1 - Math.exp(-dt * 4.7));
-    const t = clamp(cur, 0, 2.4), time = clock.getElapsedTime();
-    post.uniforms.time.value = time;
-    update(t, time, reduce ? 0 : dt); draw();
-    const fade = Math.round(clamp(1 - Math.abs(t - .5) / .1) * 100) / 100; if (fade !== lastFade && (fade > 0 || lastFade > 0)) { canvas.style.transition = 'none'; canvas.style.opacity = 1 - fade; } lastFade = fade; // dip to the page colour while the camera cuts from the glass floor to the port
-    if (!document.hidden && dt < .1) { ema += (dt * 1000 - ema) * .05; slowFrames = ema > 22 ? slowFrames + 1 : 0; if (slowFrames > 90 && qi < QUALITY.length - 1) { qi++; slowFrames = 0; ema = 16; resize(); } }
-    const idx = Math.round(clamp(cur, 0, stages.length - 1));
-    if (idx !== railIdx) { railIdx = idx; links.forEach((el, i) => el.classList.toggle('on', i === idx)); }
-    const past = Math.round(clamp(cur - (stages.length - 1) + .3) * 100) / 100;
-    if (past !== railPast) { railPast = past; rail.style.opacity = 1 - past; scrim.style.opacity = 1 - past * .4; }
-  })(0);
-
-  // ---------- spec bench viewer: true-scale specimens on a millimetre ruler, drag to turn ----------
-  const sc = document.getElementById('spec');
-  const R2 = new T.WebGLRenderer({ canvas: sc, antialias: true, alpha: true }); R2.toneMapping = T.ACESFilmicToneMapping; R2.toneMappingExposure = 1;
-  R2.shadowMap.enabled = true; R2.shadowMap.type = T.PCFSoftShadowMap;
-  const s2 = new T.Scene(), cam2 = new T.PerspectiveCamera(28, 1, 1, 400); // 1 unit = 1 mm
-  s2.add(new T.HemisphereLight(0xffffff, 0xc9c2b2, 1.4));
-  const key2 = new T.DirectionalLight(0xfff4e6, 2.6); key2.position.set(-20, 40, 25); key2.castShadow = true; key2.shadow.mapSize.set(1024, 1024);
-  Object.assign(key2.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 }); key2.shadow.radius = 6; s2.add(key2);
-  { const rc = document.createElement('canvas'); rc.width = 2048; rc.height = 448; const g = rc.getContext('2d');
-    g.fillStyle = '#f1ede3'; g.fillRect(0, 0, 2048, 448); const px = 2048 / 44; // 44 mm ruler, 2 mm margin each side
-    g.fillStyle = '#1e2a24'; g.textAlign = 'center'; g.font = '500 54px Inter,Arial,sans-serif';
-    for (let mm = 0; mm <= 40; mm++) { const x = (mm + 2) * px, h = mm % 10 === 0 ? 130 : mm % 5 === 0 ? 95 : 60; g.fillRect(x - 2, 448 - h, 4, h); if (mm % 10 === 0) g.fillText(mm, x, 448 - 150); }
-    g.font = '500 40px Inter,Arial,sans-serif'; g.textAlign = 'left'; g.fillText('mm', 2 * px + 70, 448 - 150);
-    const rt2 = new T.CanvasTexture(rc); rt2.colorSpace = T.SRGBColorSpace; rt2.anisotropy = 8;
-    const ruler = new T.Mesh(new T.BoxGeometry(44, .8, 9.6), [M({ color: 0xe3ded2 }), M({ color: 0xe3ded2 }), M({ map: rt2, roughness: .7 }), M({ color: 0xe3ded2 }), M({ color: 0xe3ded2 }), M({ color: 0xe3ded2 })]);
-    ruler.position.set(0, -.4, 0); ruler.receiveShadow = true; s2.add(ruler); // specimens rest on the ruler; ticks along its front edge
-    const floor = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: .18 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.8; floor.receiveShadow = true; s2.add(floor); }
-  // real specimens: photo cut-outs standing on the ruler at true size (1 unit = 1 mm); the pod lies on its side
-  function specimen(kind, i, mmAcross, lying) {
-    const r = ATLAS[kind][i], img = atlasTex[kind].image, [AW, AH] = ATLAS_PX[kind], c = document.createElement('canvas');
-    const sw = r[2] * AW, sh = r[3] * AH; c.width = lying ? sh : sw; c.height = lying ? sw : sh; const g = c.getContext('2d');
-    if (lying) { g.translate(c.width / 2, c.height / 2); g.rotate(-Math.PI / 2); g.drawImage(img, r[0] * AW, r[1] * AH, sw, sh, -sw / 2, -sh / 2, sw, sh); }
-    else g.drawImage(img, r[0] * AW, r[1] * AH, sw, sh, 0, 0, sw, sh);
-    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
-    const s = new T.Mesh(new T.PlaneGeometry(1, 1).translate(0, .5, 0), new T.MeshBasicMaterial({ map: t, alphaTest: .5, side: T.DoubleSide, toneMapped: false })); s.rotation.x = -.35; // tilt back slightly toward the camera
-    const across = lying ? c.height : c.width; s.scale.set(c.width / across * mmAcross, c.height / across * mmAcross, 1); return s;
-  }
-  const shade = new T.CanvasTexture(blobC), shadowMat = new T.MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false });
-  let sPod = null, podLen = 12, podX = 7;
-  const ringMat = M({ color: 0xb8892b, metalness: .75, roughness: .32 }), sieveOut = document.getElementById('sieve-out');
-  const ring = new T.Mesh(new T.TorusGeometry(1, .035, 16, 72), ringMat); ring.rotation.y = Math.PI / 2; s2.add(ring); // ring axis along the pod
-  let sieveMm = 8, need2 = true;
-  function setSieve(mm) { sieveMm = mm; const passes = mm > 7.5; ring.scale.setScalar(mm / 2); ring.position.set(passes ? podX : podX - podLen / 2 - .8, 3.75, -1.2);
-    sieveOut.textContent = passes ? `The 7.5 mm capsule passes through the ${mm} mm sieve.` : `The 7.5 mm capsule is retained on the ${mm} mm sieve.`;
-    document.querySelectorAll('[data-sieve]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.sieve === mm)); need2 = true; }
-  document.querySelectorAll('[data-sieve]').forEach(b => b.addEventListener('click', () => setSieve(+b.dataset.sieve)));
-  const placeSpecimens = () => {
-    const pep = specimen('pep', 3, 4.6, false); pep.position.set(-10, 0, 0); s2.add(pep);
-    sPod = specimen('pod', 0, 7.5, true); podLen = sPod.scale.x; podX = 2 + podLen / 2; sPod.position.set(podX, 0, 0); s2.add(sPod);
-    for (const [o, w] of [[pep, 4.6], [sPod, podLen]]) { const sh = new T.Mesh(new T.PlaneGeometry(w * 1.3, 3), shadowMat); sh.rotation.x = -Math.PI / 2; sh.position.set(o.position.x, .02, .4); s2.add(sh); }
-    setSieve(sieveMm); };
-  (function waitImgs() { const ok = k => atlasTex[k].image && atlasTex[k].image.complete && atlasTex[k].image.naturalWidth; if (ok('pod') && ok('pep')) placeSpecimens(); else setTimeout(waitImgs, 100); })();
-  cam2.position.set(0, 26, 38); cam2.lookAt(0, 0, 1);
-  let visible2 = false;
-  function size2() { const w = sc.clientWidth, h = sc.clientHeight; R2.setPixelRatio(Math.min(devicePixelRatio, 2)); R2.setSize(w, h, false); cam2.aspect = w / h; cam2.fov = w < 520 ? 40 : 28; cam2.updateProjectionMatrix(); }
-  addEventListener('resize', () => { size2(); need2 = true; }); size2();
-  new IntersectionObserver(es => { visible2 = es[0].isIntersecting; need2 = true; }).observe(sc);
-  (function loop2() { requestAnimationFrame(loop2); if (!visible2 || !need2 || !sPod) return; need2 = false; R2.render(s2, cam2); })(); // static view: draw only when something changed
-}
-</script>
+</footer>
+<script src="js/site.js"></script>
 </body>
 </html>
