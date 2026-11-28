@@ -4,6 +4,12 @@ Static site for portlanceexports.com (black pepper and green cardamom): `index.h
 `vendor/three.min.js` (the 3D library, bundled so the site does not depend on an outside CDN).
 No build step, no server code.
 
+## Pages
+- `index.html`: main site (spice rain on glass, export story, spec bench, quote form).
+- `journey.html`: "From seed" page, the growing journey for each crop (Pepper | Cardamom switch):
+  plant, fruit, harvest, sun-drying / curing, packing into the container. Linked from the main
+  site's header ("From seed") and hero; its "← Home" link returns to the main page.
+
 ## How the page works
 - **Hero:** a true-scale, slow-motion rain of whole black peppercorns and 7-8 mm green cardamom pods
   falling onto a glass floor (reflections, contact shadows). Each piece bounces a few times, slides and
