@@ -230,7 +230,3 @@ form .btn{justify-self:start}
   .reveal{opacity:1;transform:none;transition:none}
 }
 
-/* floating cardamom: a pre-rendered 60-frame turn (10 × 6 sprite sheet) driven by scroll */
-.float-pod{position:fixed;left:0;top:0;z-index:40;width:180px;height:180px;pointer-events:none;transform-origin:0 0;
-  background:url(../img/cardamom-spin.webp) 0 0/1000% 600% no-repeat;filter:drop-shadow(0 18px 16px rgba(0,0,0,.3));opacity:0;transition:opacity .6s;will-change:transform}
-.float-pod.on{opacity:1}

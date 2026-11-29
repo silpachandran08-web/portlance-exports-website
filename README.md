@@ -27,11 +27,6 @@ and composited onto a dark slate:
 The credit line in the footer must stay while these are used. Replacing them with your own product
 photos (same file names in `img/`) removes that requirement and shows buyers your actual product.
 
-## Floating cardamom
-`img/cardamom-spin.webp` is a 60-frame turn of a 3D-modelled pod (10 × 6 sprite sheet). `js/site.js` moves it
-from the hero to the right margin and steps through the frames as the page scrolls; it hides near the
-footer and stays still for visitors who prefer reduced motion.
-
 ## Before going live
 Add a phone / WhatsApp number and an address to the footer and contact page if you want them shown.
 

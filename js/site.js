@@ -83,29 +83,3 @@ if (form) {
   });
 }
 
-// floating cardamom: starts large above the hero spices, then follows the page down the right margin,
-// turning as you scroll (frame = scroll distance). Static for reduced motion.
-const pod = document.querySelector('.float-pod');
-if (pod) {
-  const FR = 60, COLS = 10, ROWS = 6, BOX = 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k;
-  let ticking = false;
-  const place = () => {
-    ticking = false;
-    const W = innerWidth, H = innerHeight, y = scrollY, mobile = W < 760, hasHero = !!document.querySelector('.hero');
-    const k = hasHero ? clamp(y / (H * .75), 0, 1) : 1, k2 = k * k * (3 - 2 * k);
-    const size = lerp(mobile ? 120 : 190, mobile ? 64 : 112, k2);
-    const margin = Math.max(0, (W - 1200) / 2);
-    const sideX = margin > size + 16 ? W - margin / 2 - size / 2 : W - size * .78;           // in the margin, or tucked against the edge
-    const sway = Math.sin(y / 260) * (margin > size + 16 ? Math.min(28, margin / 2 - size / 2) : 6);
-    const x = lerp(mobile ? W * .62 - size / 2 : W * .55 - size / 2, sideX + sway, k2);
-    const yy = lerp(mobile ? H * .14 : H * .18, H * .46 + Math.sin(y / 340) * H * .1 - size / 2, k2);
-    const f = reduce ? 0 : Math.floor(((y / 9) % FR + FR) % FR), c = f % COLS, r = Math.floor(f / COLS);
-    pod.style.backgroundPosition = `${c / (COLS - 1) * 100}% ${r / (ROWS - 1) * 100}%`;
-    pod.style.transform = `translate3d(${x}px,${yy}px,0) scale(${size / BOX})`;
-    const foot = document.querySelector('.site-foot'), fb = foot ? foot.getBoundingClientRect().top : 1e9;
-    pod.style.opacity = fb < H * .55 ? 0 : '';                                                   // step aside for the footer links
-  };
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } };
-  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
-  const img = new Image(); img.onload = () => { place(); pod.classList.add('on'); }; img.src = 'img/cardamom-spin.webp';
-}
