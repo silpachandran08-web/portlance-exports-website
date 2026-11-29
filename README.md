@@ -19,12 +19,18 @@ The form posts to formsubmit.co, which emails each enquiry to `mishalms596@gmail
 If FormSubmit is unreachable, the form opens the visitor's email app with the enquiry filled in.
 
 ## Images
-The spice images are cut out of Wikimedia Commons photographs and composited onto a dark slate:
+The spice images are cut out of Wikimedia Commons photographs (largest size available, sharpened)
+and composited onto a dark slate:
 - Cardamom: "A aesthetic Cardamom.JPG" by Thamizhpparithi Maari (CC BY-SA 3.0); "100 Cardamom pods.jpg" by Augustus Binu (CC BY-SA 3.0)
 - Black pepper: "Black Pepper IMG 4866 - 02.jpg" by Hubertl (CC BY 4.0); "Piper nigrum Dried fruits… Penja Cameroun.jpg" by Didier Descouens (CC BY-SA 4.0)
 
 The credit line in the footer must stay while these are used. Replacing them with your own product
 photos (same file names in `img/`) removes that requirement and shows buyers your actual product.
+
+## Floating cardamom
+`img/cardamom-spin.webp` is a 60-frame turn of a 3D-modelled pod (10 × 6 sprite sheet). `js/site.js` moves it
+from the hero to the right margin and steps through the frames as the page scrolls; it hides near the
+footer and stays still for visitors who prefer reduced motion.
 
 ## Before going live
 Add a phone / WhatsApp number and an address to the footer and contact page if you want them shown.
