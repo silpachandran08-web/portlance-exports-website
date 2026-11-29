@@ -19,13 +19,15 @@ The form posts to formsubmit.co, which emails each enquiry to `mishalms596@gmail
 If FormSubmit is unreachable, the form opens the visitor's email app with the enquiry filled in.
 
 ## Images
-The spice images are cut out of Wikimedia Commons photographs (largest size available, sharpened)
-and composited onto a dark slate:
-- Cardamom: "A aesthetic Cardamom.JPG" by Thamizhpparithi Maari (CC BY-SA 3.0); "100 Cardamom pods.jpg" by Augustus Binu (CC BY-SA 3.0)
-- Black pepper: "Black Pepper IMG 4866 - 02.jpg" by Hubertl (CC BY 4.0); "Piper nigrum Dried fruits… Penja Cameroun.jpg" by Didier Descouens (CC BY-SA 4.0)
+All photos are from Unsplash, free to use commercially under the Unsplash License (no credit required):
+- `pepper-hero.jpg`, `pepper-macro.jpg`: single black peppercorn by Nowbelov
+- `pepper-leaf.jpg`: black peppercorns on a leaf by MRS Chimpanzeee
+- `pepper-bowl.jpg`: black peppercorns in a wooden bowl by Bambang Nugroho
+- `cardamom-hero.jpg`, `cardamom-dark.jpg`: cardamom on dark slate by Neil P-A
+- `cardamom-pile.jpg`: pile of green cardamom by Mo Farhan Badar
+- `cardamom-hand.jpg`: cardamom in a hand by SYAMKUMAR S
 
-The credit line in the footer must stay while these are used. Replacing them with your own product
-photos (same file names in `img/`) removes that requirement and shows buyers your actual product.
+Swap in your own product photos any time by replacing these files (same names).
 
 ## Before going live
 Add a phone / WhatsApp number and an address to the footer and contact page if you want them shown.

@@ -30,14 +30,14 @@ const PRODUCTS = {
   'black-pepper': {
     name: 'Black Pepper, Whole',
     lead: 'Whole black peppercorns, sun-dried and machine cleaned, graded by size and bulk density to the specification on your contract. A reference sample is kept for every lot.',
-    images: [['img/heap-pepper.webp', 'cut'], ['img/hero-pepper.jpg', ''], ['img/story-wide.jpg', '']],
+    images: [['img/pepper-leaf.jpg', ''], ['img/pepper-hero.jpg', ''], ['img/pepper-bowl.jpg', '']],
     highlights: ['Whole, sun-dried peppercorns', 'Machine cleaned and destoned', 'Graded by size and density (g/L)', 'Moisture, colour and purity tested', 'Samples before you contract'],
     packing: [['Moisture', '≤ 12 % typical'], ['Grade', 'To your specification'], ['Packing', '25 / 50 kg jute or PP bags'], ['Shipment', '20′ / 40′ FCL · LCL'], ['Terms', 'FOB · CFR · CIF']],
     enquire: 'Black pepper, whole (grade to specification)' },
   'green-cardamom': {
     name: 'Green Cardamom 7–8 mm',
     lead: 'Whole green cardamom capsules, 7–8 mm, deep green. Cured on trays at gentle heat rather than in the sun, to hold the colour and the aromatic oil buyers pay for.',
-    images: [['img/heap-cardamom.webp', 'cut'], ['img/hero-cardamom.jpg', ''], ['img/cardamom-flat.jpg', '']],
+    images: [['img/cardamom-hand.jpg', ''], ['img/cardamom-hero.jpg', ''], ['img/cardamom-dark.jpg', '']],
     highlights: ['Capsule size 7–8 mm', 'Deep green colour', 'Cured at 45–50 °C', 'Sieved and colour-sorted', 'Samples before you contract'],
     packing: [['Moisture', '≤ 10 %'], ['Size', '7–8 mm'], ['Packing', '10 / 25 kg lined cartons or bags'], ['Shipment', '20′ / 40′ FCL · LCL'], ['Terms', 'FOB · CFR · CIF']],
     enquire: 'Green cardamom 7–8 mm, deep green' } };
