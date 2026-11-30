@@ -212,7 +212,10 @@ form .btn{justify-self:start}
   .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
   .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .slide::after{background:linear-gradient(0deg,rgba(12,10,9,.92) 0,rgba(12,10,9,.6) 50%,rgba(12,10,9,.15) 100%)}
+  /* phones: photo fills the top of the slide with the spice centred; text sits on the dark area below */
+  .slide img{bottom:auto;height:62%;object-position:var(--mx,50%) 50%}
+  .slide::after{background:linear-gradient(0deg,rgba(12,10,9,1) 0,rgba(12,10,9,1) 38%,rgba(12,10,9,.55) 52%,rgba(12,10,9,0) 70%)}
+  .slide .wrap{padding-bottom:84px}
   .slide .wrap{justify-content:flex-end;padding-bottom:90px}
   section{padding:76px 0}
   .spices,.products,.why,.two,.row{grid-template-columns:1fr}
