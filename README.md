@@ -14,7 +14,7 @@ Shared: `css/site.css`, `js/site.js` (header, slider, reveal-on-scroll, product 
 Product copy and specs live in `PRODUCTS` in `js/site.js`.
 
 ## Enquiry emails (FormSubmit)
-The form posts to formsubmit.co, which emails each enquiry to `mishalms596@gmail.com` (the form's
+The form posts to formsubmit.co, which emails each enquiry to `info@portlanceexports.com` (the form's
 `data-email`). The very first enquiry sends an "Activate Form" email to that inbox; click it once.
 If FormSubmit is unreachable, the form opens the visitor's email app with the enquiry filled in.
 
