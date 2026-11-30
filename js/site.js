@@ -66,15 +66,18 @@ if (form) {
     e.preventDefault();
     const btn = form.querySelector('button'), status = document.getElementById('quote-status'), f = new FormData(form);
     btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = '';
+    const ctl = new AbortController(), slow = setTimeout(() => { status.textContent = 'Still sending, this can take a few seconds…'; }, 6000), stop = setTimeout(() => ctl.abort(), 25000); // FormSubmit can take ~50 s; don't leave the button hanging
     try {
       const data = Object.fromEntries(f);
       Object.assign(data, { _subject: `Website ${data.request.toLowerCase()} request: ${data.product} (${data.name})`, _replyto: data.email, _template: 'table', _captcha: 'false' });
-      const res = await fetch(`https://formsubmit.co/ajax/${form.dataset.email}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const res = await fetch(`https://formsubmit.co/ajax/${form.dataset.email}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl.signal });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+      clearTimeout(slow); clearTimeout(stop);
       form.reset(); btn.textContent = 'Enquiry sent';
       status.textContent = 'Thank you. We have your enquiry and will reply by email, usually within one working day.';
     } catch {
+      clearTimeout(slow); clearTimeout(stop);
       btn.disabled = false; btn.textContent = 'Send enquiry';
       status.textContent = 'Could not send from this page, so your email app is opening with the enquiry filled in.';
       const body = `Request: ${f.get('request')}\nName: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nProduct: ${f.get('product')}\nQuantity: ${f.get('qty')}\nDestination port: ${f.get('port')}\n\n${f.get('msg')}`;
