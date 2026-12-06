@@ -6,9 +6,9 @@
 <title>Indian Black Pepper &amp; Green Cardamom Exporter | Portlance Exports LLP</title>
 <meta name="description" content="Direct B2B exporter of whole Indian black pepper (MG1, TGSEB, 550 GL) and 7–8mm green cardamom. Lab-tested, graded, and container-sealed at origin. Request FOB/CIF quotes.">
 <meta name="keywords" content="black pepper exporter India, green cardamom wholesale supplier, MG1 black pepper bulk, TGSEB pepper exporter, 7-8mm green cardamom export, Indian spices wholesale B2B">
-<link rel="canonical" href="https://portlanceexports.com/journey.html">
+<link rel="canonical" href="https://portlanceexports.com">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://portlanceexports.com/journey.html">
+<meta property="og:url" content="https://portlanceexports.com">
 <meta property="og:title" content="Portlance Exports LLP — Estate-Direct Black Pepper &amp; Green Cardamom">
 <meta property="og:description" content="Wholesale whole black pepper and deep-green cardamom graded to contract specification. Pre-shipment samples, COA, and FCL/LCL shipping worldwide.">
 <meta property="og:image" content="https://portlanceexports.com/img/pepper-hero.jpg">
@@ -181,14 +181,16 @@ footer{position:relative;z-index:3;background:var(--foot-bg);color:var(--foot-fg
 @media (max-width:760px){.brand img{height:32px}}
 .btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.alt:hover{background:var(--stone)}
 [hidden]{display:none!important}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 #quote select,#quote input,#quote textarea{width:100%;min-width:0;max-width:100%}.row>label{min-width:0}
 .btn.wa{white-space:normal;text-align:center;max-width:100%;background:#1f8f4e;color:#fff}.btn.wa:hover{background:#17733e}
 .head .btn.alt{margin-top:18px}.card .latin{color:var(--ink-2);font-size:.86rem;margin-top:4px}
 .trust{margin-top:28px}
-@media print{body.print-spec>*:not(#products){display:none!important}body.print-spec #products{padding:0}body.print-spec .btn{display:none!important}body.print-spec .card{break-inside:avoid;box-shadow:none}}
+@media print{body.print-spec>*:not(#products){display:none!important}body.print-spec #products{padding:0}body.print-spec .btn{display:none!important}body.print-spec .card{break-inside:avoid;box-shadow:none}body.print-spec #products::before{content:"PORTLANCE EXPORTS LLP  ·  info@portlanceexports.com  ·  portlanceexports.com";display:block;font:700 .8rem/1 var(--body);letter-spacing:.12em;padding-bottom:14px;margin-bottom:22px;border-bottom:2px solid #1e2a24}@page{margin:16mm}}
 </style>
 </head>
 <body data-crop="pepper">
+<script>{ const c = new URLSearchParams(location.search).get('crop'); document.body.dataset.crop = c === 'cardamom' ? 'cardamom' : 'pepper'; }</script>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="scrim" id="scrim"></div>
 <div id="veil" aria-hidden="true"></div>
@@ -316,6 +318,7 @@ footer{position:relative;z-index:3;background:var(--foot-bg);color:var(--foot-fg
     </div>
   </section>
 </main>
+<script>document.querySelectorAll('[data-only]').forEach(el => { const off = el.dataset.only !== document.body.dataset.crop; el.hidden = off; el.setAttribute('aria-hidden', off); });</script>
 
 <section class="sheet" id="products">
   <div class="head">
@@ -360,14 +363,14 @@ footer{position:relative;z-index:3;background:var(--foot-bg);color:var(--foot-fg
       <div class="kicker">Enquiries</div>
       <h2>Request Today’s Export Pricing &amp; Sample Policy</h2>
       <p style="color:var(--ink-2);max-width:30em">Share your required grade, volume (LCL or 20′/40′ FCL), and destination port. Our export desk responds within 24 hours with FOB/CIF pricing and sample dispatch details.</p>
-      <div class="actions"><a class="btn alt" href="mailto:info@portlanceexports.com">info@portlanceexports.com</a><a class="btn wa" data-wa hidden href="https://wa.me/" target="_blank" rel="noopener">Chat on WhatsApp for Today's Spot Price</a></div>
+      <div class="actions"><a class="btn alt" href="mailto:info@portlanceexports.com">info@portlanceexports.com</a><a class="btn wa" data-wa href="https://wa.me/" target="_blank" rel="noopener">Chat on WhatsApp for Today's Spot Price</a></div>
       <dl class="spec trust" aria-label="Trust and compliance"><dt>Export terms</dt><dd>FOB Cochin / Tuticorin · CFR · CIF Worldwide</dd>
-        <dt data-need="cres iec" hidden>Registrations</dt><dd data-need="cres iec" hidden>Spices Board of India (CRES: <span data-fill="cres"></span>) · APEDA · FSSAI · IEC: <span data-fill="iec"></span></dd>
-        <dt data-need="address" hidden>Registered address</dt><dd data-need="address" hidden data-fill="address"></dd></dl>
+        <dt>Registrations</dt><dd>Spices Board of India (CRES: <span data-fill="cres"></span>) · APEDA · FSSAI · IEC: <span data-fill="iec"></span></dd>
+        <dt>Registered office</dt><dd data-fill="address"></dd></dl>
     </div>
     <!-- Enquiries are emailed to data-email via FormSubmit (formsubmit.co); the first submission sends that inbox a one-time activation link -->
     <form id="quote" name="quote" data-email="info@portlanceexports.com">
-      <p hidden><label>Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+      <div class="trap" aria-hidden="true"><label>Company fax<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
       <div class="row"><label for="f-name">Name<input id="f-name" name="name" required autocomplete="name"></label><label for="f-co">Company<input id="f-co" name="company" autocomplete="organization"></label></div>
       <div class="row"><label for="f-email">Email<input id="f-email" name="email" type="email" required autocomplete="email"></label><label for="f-phone">Phone / WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label></div>
       <div class="row"><label for="f-prod">Product<select id="f-prod" name="product"><option>Black pepper, whole (MG1 / TGSEB / FAQ / custom g/L)</option><option>Green cardamom (7–8 mm Bold / 8 mm+ / 6–7 mm)</option><option>Both</option></select></label><label for="f-qty">Quantity<input id="f-qty" name="qty" placeholder="e.g. 1 × 20′ FCL"></label></div>
@@ -392,10 +395,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lite = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4; // phones / low-memory: lighter 3D tier
 
 // ---------- company details: fill these in to show them on the page (rows stay hidden while empty) ----------
-const COMPANY = { whatsapp: '', cres: '', iec: '', address: '' }; // whatsapp: digits with country code, e.g. '919876543210'; tokens: [WHATSAPP_NUMBER] [CRES_NO] [IEC_NO] [OFFICE_WAREHOUSE_ADDRESS]
+const COMPANY = { whatsapp: '[INSERT_WHATSAPP_NUMBER]', cres: '[INSERT_CRES]', iec: '[INSERT_IEC]', address: '[INSERT_REGISTERED_ADDRESS]' }; // replace each token; whatsapp = digits with country code, e.g. '919876543210'
 document.querySelectorAll('[data-fill]').forEach(el => { el.textContent = COMPANY[el.dataset.fill]; });
-document.querySelectorAll('[data-need]').forEach(el => { el.hidden = !el.dataset.need.split(' ').every(k => COMPANY[k]); });
-if (COMPANY.whatsapp) { const wa = document.querySelector('[data-wa]'); wa.href = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent('Hi Portlance Exports, I would like to request an export quote.')}`; wa.hidden = false; }
+{ const wa = document.querySelector('[data-wa]'); wa.href = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent('Hi Portlance Exports, I would like to request an export quote.')}`; wa.hidden = false; }
 document.getElementById('spec-print').addEventListener('click', () => { document.body.classList.add('print-spec'); print(); document.body.classList.remove('print-spec'); });
 
 // ---------- crop switch (header tabs, hero picker, ?crop= in the URL) ----------
@@ -404,7 +406,7 @@ let crop = CROPS.includes(new URLSearchParams(location.search).get('crop')) ? ne
 const cropHooks = [];
 function applyCrop(c, focusTab) {
   crop = c; document.body.dataset.crop = c;
-  document.querySelectorAll('[data-only]').forEach(el => { el.hidden = el.dataset.only !== c; }); // keep the other crop's copy out of the accessibility tree and crawlers
+  document.querySelectorAll('[data-only]').forEach(el => { const off = el.dataset.only !== c; el.hidden = off; el.setAttribute('aria-hidden', off); }); // keep the other crop's copy out of the accessibility tree and crawlers
   document.title = c === 'pepper' ? 'Whole Indian Black Pepper Exporter (MG1, TGSEB) | Portlance Exports LLP' : 'Indian Green Cardamom 7–8mm Bold Exporter | Portlance Exports LLP';
   document.querySelector('meta[name="description"]').content = c === 'pepper'
     ? 'Direct B2B exporter of whole Indian black pepper: MG1, TGSEB, FAQ or custom 500–580+ g/L. Lab-tested, graded and container-sealed at origin. Request FOB/CIF quotes.'
