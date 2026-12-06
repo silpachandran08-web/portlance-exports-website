@@ -29,18 +29,18 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 const PRODUCTS = {
   'black-pepper': {
     name: 'Black Pepper, Whole',
-    lead: 'Whole black peppercorns, sun-dried and machine cleaned, graded by size and bulk density to the specification on your contract. A reference sample is kept for every lot.',
+    lead: 'Whole Indian black peppercorns (Piper nigrum L.), sun-dried, machine-cleaned, destoned and spiral-separated, graded to MG1, TGSEB, FAQ or a custom bulk density. A sealed reference sample is kept for every lot.',
     images: [['img/pepper-leaf.jpg', ''], ['img/pepper-hero.jpg', ''], ['img/pepper-bowl.jpg', '']],
-    highlights: ['Whole, sun-dried peppercorns', 'Machine cleaned and destoned', 'Graded by size and density (g/L)', 'Moisture, colour and purity tested', 'Samples before you contract'],
-    packing: [['Moisture', '≤ 12 % typical'], ['Grade', 'To your specification'], ['Packing', '25 / 50 kg jute or PP bags'], ['Shipment', '20′ / 40′ FCL · LCL'], ['Terms', 'FOB · CFR · CIF']],
-    enquire: 'Black pepper, whole (grade to specification)' },
+    highlights: ['Grades: MG1, TGSEB, FAQ or custom 500–580+ g/L', 'Sun-dried, machine-cleaned, destoned, spiral-separated', 'Extraneous matter ≤ 0.5 % (ASTA / ESA)', 'Pre-shipment lab testing with COA', 'Samples before you contract'],
+    packing: [['Moisture', '≤ 11.5 – 12 % max'], ['Bulk density', '500–580+ g/L'], ['Packing', '25 / 50 kg new jute bags or woven PP sacks'], ['Shipment', '20′ / 40′ FCL · LCL'], ['Terms', 'FOB Cochin / Tuticorin · CFR · CIF']],
+    enquire: 'Black pepper, whole (MG1 / TGSEB / FAQ / custom g/L)' },
   'green-cardamom': {
-    name: 'Green Cardamom 7–8 mm',
-    lead: 'Whole green cardamom capsules, 7–8 mm, deep green. Cured on trays at gentle heat rather than in the sun, to hold the colour and the aromatic oil buyers pay for.',
+    name: 'Green Cardamom',
+    lead: 'Whole Indian green cardamom (Elettaria cardamomum): 7–8 mm Bold, 8 mm+ Super Bold or 6–7 mm, deep green. Cured on trays at 45–50 °C rather than in the sun, to lock in the volatile oils and natural colour.',
     images: [['img/cardamom-hand.jpg', ''], ['img/cardamom-hero.jpg', ''], ['img/cardamom-dark.jpg', '']],
-    highlights: ['Capsule size 7–8 mm', 'Deep green colour', 'Cured at 45–50 °C', 'Sieved and colour-sorted', 'Samples before you contract'],
-    packing: [['Moisture', '≤ 10 %'], ['Size', '7–8 mm'], ['Packing', '10 / 25 kg lined cartons or bags'], ['Shipment', '20′ / 40′ FCL · LCL'], ['Terms', 'FOB · CFR · CIF']],
-    enquire: 'Green cardamom 7–8 mm, deep green' } };
+    highlights: ['Grades: 7–8 mm Bold, 8 mm+ Super Bold, 6–7 mm', 'Deep green colour', 'Cured at 45–50 °C', 'Sieved and colour-sorted, lab tested with COA', 'Samples before you contract'],
+    packing: [['Moisture', '≤ 10 % max'], ['Bulk density', '380–435 g/L (grade dependent)'], ['Packing', '10 / 25 kg aroma-barrier poly-lined cartons'], ['Shipment', '20′ / 40′ FCL · LCL'], ['Terms', 'FOB Cochin / Tuticorin · CFR · CIF']],
+    enquire: 'Green cardamom (7–8 mm Bold / 8 mm+ / 6–7 mm)' } };
 const detail = document.getElementById('product-detail');
 if (detail) {
   const key = new URLSearchParams(location.search).get('p'), P = PRODUCTS[key] || PRODUCTS['black-pepper'];
