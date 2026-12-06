@@ -53,6 +53,7 @@ if (detail) {
   detail.querySelector('.lead').textContent = P.lead;
   detail.querySelector('.ticks').innerHTML = P.highlights.map(h => `<li>${h}</li>`).join('');
   detail.querySelector('.kv').innerHTML = P.packing.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  detail.querySelector('[data-journey]').href = `journey.html?crop=${key === 'green-cardamom' ? 'cardamom' : 'pepper'}`;
   detail.querySelector('[data-enquire]').href = `contact.html?product=${encodeURIComponent(P.enquire)}`;
 }
 
