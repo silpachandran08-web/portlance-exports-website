@@ -1,4 +1,4 @@
-// Portlance Exports: header, hero slider, scroll reveal, product detail, enquiry form
+// Portlance Exports: header, scroll reveal, product detail, enquiry form
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
@@ -8,18 +8,6 @@ const solid = () => head && head.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', solid, { passive: true }); solid();
 const menuBtn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav');
 if (menuBtn) menuBtn.addEventListener('click', () => { const open = menuBtn.getAttribute('aria-expanded') !== 'true'; menuBtn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); });
-
-// hero slider: crossfade + slow zoom, dots, autoplay (paused on hover, off for reduced motion)
-const slides = [...document.querySelectorAll('.slide')], dots = document.querySelector('.dots');
-if (slides.length) {
-  let i = 0, timer = null;
-  const show = n => { i = (n + slides.length) % slides.length; slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k !== i); });
-    dots && [...dots.children].forEach((d, k) => d.setAttribute('aria-current', k === i)); };
-  slides.forEach((s, k) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Show slide ${k + 1}`); b.onclick = () => { show(k); play(); }; dots.appendChild(b); });
-  const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(i + 1), 6500); };
-  const hero = document.querySelector('.hero'); hero.addEventListener('mouseenter', () => clearInterval(timer)); hero.addEventListener('mouseleave', play);
-  show(0); play();
-}
 
 // reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
