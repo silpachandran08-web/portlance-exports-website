@@ -744,7 +744,7 @@ async function init() {
   Z.cardamom.add(flowers, pods);
   const podList = [];
   nodes.forEach(N => { for (let k = 0; k < 3; k++) { const a = rand() * 6.28, r = Math.sqrt(rand()) * .12;
-    podList.push({ N, home: N.p.clone().add(V((rand() - .5) * .03, .006, (rand() - .5) * .03)), dest: V(basketPos.x + Math.cos(a) * r, .04 + rand() * .06, basketPos.z + Math.sin(a) * r),
+    podList.push({ N, home: N.p.clone().add(V((rand() - .5) * .03, .006, (rand() - .5) * .03)), dest: V(basketPos.x + Math.cos(a) * r, .13 + (.12 - r) * .6 + rand() * .03, basketPos.z + Math.sin(a) * r),
       q: new T.Quaternion().setFromEuler(new T.Euler(Math.PI / 2 + (rand() - .5) * .7, rand() * 6.28, 0, 'YXZ')), qd: new T.Quaternion().setFromEuler(new T.Euler(Math.PI / 2, rand() * 6.28, rand() * 6, 'YXZ')),
       h: rand(), v: rand() }); } });
   const PALE = new T.Color(0xa9c779), DEEP = new T.Color(0x3d7a22);
