@@ -51,7 +51,7 @@ a{color:inherit}
 @media (hover:hover){.choose:hover .side{flex-grow:.82}.choose .side:hover{flex-grow:1.25}.side:hover img{transform:scale(1);filter:none}.side:hover .go{background:var(--red)}}
 .side:focus-visible{outline:0}.side:focus-visible::after{box-shadow:inset 0 0 0 3px var(--red)}
 .choose.picked .side{opacity:.0;flex-grow:.001}.choose.picked .side.chosen{opacity:1;flex-grow:1}.choose.picked .choose-head{opacity:0;transition:opacity .4s}
-@media (max-width:760px){.choose{flex-direction:column}.choose-head{position:static;padding:100px 20px 20px}.choose-head h1{font-size:1.55rem}.side+.side{border-left:0;border-top:1px solid rgba(255,255,255,.14)}.side::after{background:linear-gradient(0deg,rgba(12,10,9,.92) 0,rgba(12,10,9,.2) 70%)}.choose .side:first-of-type::after{background:linear-gradient(0deg,rgba(12,10,9,.92) 0,rgba(12,10,9,.3) 55%,rgba(12,10,9,.85) 100%)}.side-copy{bottom:22px}.go{margin-top:14px}}
+@media (max-width:760px){.choose-head{top:92px}.choose-head .eyebrow{font-size:.64rem;letter-spacing:.16em}.choose .side:first-of-type img{object-position:12% 50%}.choose-head h1{font-size:1.45rem}.side::after{background:linear-gradient(0deg,rgba(12,10,9,.95) 0,rgba(12,10,9,.35) 50%,rgba(12,10,9,.8) 100%)}.side-copy{left:14px;right:12px;bottom:26px}.side h2{font-size:1.35rem;margin:8px 0 6px;overflow-wrap:anywhere}.side p{font-size:.76rem;line-height:1.45}.go{margin-top:14px;gap:8px;padding:8px 12px 8px 8px;font-size:.74rem}.go i{width:24px;height:24px}.go i::after{left:9px;top:6px}}
 
 /* ---------- intro: a ship sails a gold sea route; the route coils into the logo's seal, the ship becomes its waves; then the logo docks in the header ---------- */
 .intro{display:none}
