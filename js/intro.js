@@ -1,4 +1,4 @@
-// Home page: logo intro (once per visit) that docks into the header, and the two-spice chooser
+// Home page: logo intro (every load) that docks into the header, and the two-spice chooser
 (() => {
   const root = document.documentElement, intro = document.querySelector('.intro');
   if (intro && root.classList.contains('intro-on')) {
@@ -36,7 +36,6 @@
 
     const dock = () => {
       if (done) return; done = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout);
-      try { sessionStorage.setItem('pl-intro', '1'); } catch (e) {}
       if (!intro.classList.contains('s-sheen')) { intro.classList.add('instant', ...steps.map(s => s[1])); route.style.display = 'none'; void intro.offsetWidth; intro.classList.remove('instant'); } // early skip: show the finished logo, then fly it
       intro.classList.add('leave');
       const a = lockup.getBoundingClientRect(), b = target.getBoundingClientRect();
