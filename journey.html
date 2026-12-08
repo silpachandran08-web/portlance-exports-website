@@ -483,9 +483,9 @@ if (new URLSearchParams(location.search).get('play') === '1') {
   const start = delay => { on = true; pill.classList.remove('paused'); label.textContent = 'Playing the journey · tap to pause';
     step = Math.round(scrollY / innerHeight); if (step >= stages.length - 1) { step = 0; go(0); } timer = setTimeout(next, delay); };
   pill.onclick = () => on ? stop(false) : start(400);
-  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, e => { if (on && !pill.contains(e.target)) stop(false); }, { passive: true }));
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, e => { if (on && !(pill.contains(e.target) && (e.key === ' ' || e.key === 'Enter'))) stop(false); }, { passive: true }));
   let waited = 0; const wait = setInterval(() => { // first move once the 3D scene has faded in (or after 6 s without it)
-    if (document.getElementById('scene').classList.contains('ready') || (waited += 150) > 6000) { clearInterval(wait); start(1800); } }, 150);
+    if (document.getElementById('scene').classList.contains('ready') || (waited += 150) > 6000) { clearInterval(wait); if (matchMedia('(prefers-reduced-motion: reduce)').matches) stop(false); else start(1800); } }, 150);
   label.textContent = 'Loading the journey…';
 }
 

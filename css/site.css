@@ -33,7 +33,7 @@ a{color:inherit}
 .menu-btn span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:transform .3s,opacity .3s}
 
 /* ---------- landing: two spices side by side; click one to play its journey ---------- */
-.choose{position:relative;display:flex;height:100vh;height:100svh;min-height:600px;background:var(--ink);color:#fff;overflow:hidden}
+.choose{position:relative;display:flex;padding:0;height:100vh;height:100svh;min-height:600px;background:var(--ink);color:#fff;overflow:hidden}
 .choose-head{position:absolute;z-index:3;left:0;right:0;top:118px;text-align:center;padding:0 20px;pointer-events:none}
 .choose-head .eyebrow{font:600 .74rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:#e7a08f}
 .choose-head h1{font:800 clamp(1.9rem,3.6vw,3.1rem)/1.04 var(--head);text-transform:uppercase;max-width:22ch;margin:14px auto 0;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.45)}
@@ -49,7 +49,7 @@ a{color:inherit}
 .go i{width:30px;height:30px;border-radius:50%;background:var(--red);position:relative}
 .go i::after{content:"";position:absolute;left:12px;top:9px;border:6px solid transparent;border-left:9px solid #fff;border-right:0}
 @media (hover:hover){.choose:hover .side{flex-grow:.82}.choose .side:hover{flex-grow:1.25}.side:hover img{transform:scale(1);filter:none}.side:hover .go{background:var(--red)}}
-.side:focus-visible{outline-offset:-6px}
+.side:focus-visible{outline:0}.side:focus-visible::after{box-shadow:inset 0 0 0 3px var(--red)}
 .choose.picked .side{opacity:.0;flex-grow:.001}.choose.picked .side.chosen{opacity:1;flex-grow:1}.choose.picked .choose-head{opacity:0;transition:opacity .4s}
 @media (max-width:760px){.choose{flex-direction:column}.choose-head{position:static;padding:100px 20px 20px}.choose-head h1{font-size:1.55rem}.side+.side{border-left:0;border-top:1px solid rgba(255,255,255,.14)}.side::after{background:linear-gradient(0deg,rgba(12,10,9,.92) 0,rgba(12,10,9,.2) 70%)}.choose .side:first-of-type::after{background:linear-gradient(0deg,rgba(12,10,9,.92) 0,rgba(12,10,9,.3) 55%,rgba(12,10,9,.85) 100%)}.side-copy{bottom:22px}.go{margin-top:14px}}
 
@@ -66,8 +66,9 @@ a{color:inherit}
 #cw2 .wipe{animation-delay:.92s}#cw3 .wipe{animation-delay:1.09s}
 .lockup .mark{transform-origin:89.5px 88px;animation:pl-stamp .5s ease-out 1.65s}
 .lockup .seal{transform-origin:89.5px 88px;opacity:0;animation:pl-fade .6s ease 1.7s forwards,pl-spin 18s linear 1.7s infinite}
-.lockup .seal text{font:600 12.5px/1 var(--body);letter-spacing:.16em;fill:#e7a08f}
-.lockup .tag{position:absolute;left:50%;top:calc(100% + 34px);transform:translate(-50%,10px);width:max-content;max-width:88vw;text-align:center;line-height:1.7;font:500 clamp(.66rem,1.6vw,.8rem)/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:#cfc6b9;opacity:0;animation:pl-up .7s ease 2.3s forwards}
+.lockup .seal text{font:600 14px/1 var(--body);letter-spacing:.14em;fill:#e7a08f}
+@media (max-width:760px){.lockup .seal{display:none}}
+.lockup .tag{position:absolute;left:50%;top:calc(100% + 34px);transform:translate(-50%,10px);width:max-content;max-width:88vw;text-align:center;line-height:1.7;font:500 clamp(.66rem,1.6vw,.8rem)/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:#cfc6b9;opacity:0;animation:pl-up .7s ease 2s forwards}
 .intro.leave .seal,.intro.leave .tag{animation:none;opacity:0;transition:opacity .3s}
 @keyframes pl-draw{to{stroke-dashoffset:0}}
 @keyframes pl-wipe{to{transform:none}}

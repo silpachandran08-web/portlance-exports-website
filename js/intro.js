@@ -8,6 +8,7 @@
       if (done) return; done = true; clearTimeout(timer);
       try { sessionStorage.setItem('pl-intro', '1'); } catch (e) {}
       intro.classList.add('leave');
+      lockup.getAnimations({ subtree: true }).forEach(a => a.finish()); // an early skip still flies the complete logo
       const a = lockup.getBoundingClientRect(), b = target.getBoundingClientRect();
       // freeze the lockup where it is, then fly it onto the header logo (same artwork, so the hand-off is seamless)
       Object.assign(lockup.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', transform: 'none', transformOrigin: '0 0' });
@@ -16,9 +17,11 @@
       intro.animate([{ backgroundColor: getComputedStyle(intro).backgroundColor }, { backgroundColor: 'rgba(21,18,16,0)' }], { duration: 800, delay: 450, easing: 'ease', fill: 'forwards' });
       fly.onfinish = () => { root.classList.remove('intro-on'); intro.remove(); };
     };
-    const timer = setTimeout(dock, 3300);
+    const timer = setTimeout(dock, 3600);
     intro.addEventListener('click', dock);
     addEventListener('keydown', dock, { once: true });
+    addEventListener('wheel', dock, { once: true, passive: true });
+    addEventListener('touchstart', dock, { once: true, passive: true });
   }
 
   // chooser: the picked spice opens to full width, then its journey plays
