@@ -17,7 +17,7 @@
 <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://portlanceexports.com/#org","name":"Portlance Exports LLP","url":"https://portlanceexports.com/","logo":"https://portlanceexports.com/img/logo-mark.png","email":"info@portlanceexports.com","description":"Indian B2B spice exporter specializing in estate-direct whole black pepper and green cardamom for international importers and wholesalers.","areaServed":"Worldwide"},
+ {"@type":"Organization","@id":"https://portlanceexports.com/#org","name":"Portlance Exports LLP","url":"https://portlanceexports.com/","logo":"https://portlanceexports.com/img/logo-mark.png","email":"info@portlanceexports.com","telephone":"+91 99959 63535","sameAs":["https://www.instagram.com/portlance.exports/"],"department":{"@type":"Organization","name":"Portlance Exports, Riyadh branch","telephone":"+966 50 321 3457","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"}},"description":"Indian B2B spice exporter specializing in estate-direct whole black pepper and green cardamom for international importers and wholesalers.","areaServed":"Worldwide"},
  {"@type":"Product","name":"Whole Indian Black Pepper (Piper nigrum)","description":"Sun-dried, machine-cleaned whole black peppercorns graded to specification (FAQ, MG1, TGSEB, 500-580 g/L). Moisture <= 12%. Packed in 25kg or 50kg jute/PP bags.","brand":{"@id":"https://portlanceexports.com/#org"},"countryOfOrigin":{"@type":"Country","name":"India"},"offers":{"@type":"Offer","availability":"https://schema.org/InStock","businessFunction":"http://purl.org/goodrelations/v1#Sell","eligibleCustomerType":"http://purl.org/goodrelations/v1#Business"}},
  {"@type":"Product","name":"Indian Green Cardamom 7-8 mm (Elettaria cardamomum)","description":"Cured deep-green whole cardamom pods (7-8 mm bold), moisture <= 10%, packed in 10kg or 25kg aroma-lined export cartons.","brand":{"@id":"https://portlanceexports.com/#org"},"countryOfOrigin":{"@type":"Country","name":"India"},"offers":{"@type":"Offer","availability":"https://schema.org/InStock","businessFunction":"http://purl.org/goodrelations/v1#Sell","eligibleCustomerType":"http://purl.org/goodrelations/v1#Business"}}]}
 </script>
@@ -370,6 +370,8 @@ footer{position:relative;z-index:3;background:var(--foot-bg);color:var(--foot-fg
       <div class="actions"><a class="btn alt" href="mailto:info@portlanceexports.com">info@portlanceexports.com</a><a class="btn wa" data-wa href="https://wa.me/" target="_blank" rel="noopener">Chat on WhatsApp for Today's Spot Price</a></div>
       <dl class="spec trust" aria-label="Trust and compliance"><dt>Export terms</dt><dd>FOB Cochin / Tuticorin · CFR · CIF Worldwide</dd>
         <dt>Registrations</dt><dd>Spices Board of India (CRES: <span data-fill="cres"></span>) · APEDA · FSSAI · IEC: <span data-fill="iec"></span></dd>
+        <dt>Phone</dt><dd>India <a href="tel:+919995963535">+91 99959 63535</a> · Riyadh branch <a href="tel:+966503213457">+966 50 321 3457</a></dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/portlance.exports/" target="_blank" rel="noopener">@portlance.exports</a></dd>
         <dt>Registered office</dt><dd data-fill="address"></dd></dl>
     </div>
     <!-- Enquiries are emailed to data-email via FormSubmit (formsubmit.co); the first submission sends that inbox a one-time activation link -->
@@ -399,7 +401,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lite = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4; // phones / low-memory: lighter 3D tier
 
 // ---------- company details: fill these in to show them on the page (rows stay hidden while empty) ----------
-const COMPANY = { whatsapp: '[INSERT_WHATSAPP_NUMBER]', cres: '[INSERT_CRES]', iec: '[INSERT_IEC]', address: '[INSERT_REGISTERED_ADDRESS]' }; // replace each token; whatsapp = digits with country code, e.g. '919876543210'
+const COMPANY = { whatsapp: '919995963535', cres: '[INSERT_CRES]', iec: '[INSERT_IEC]', address: '[INSERT_REGISTERED_ADDRESS]' }; // replace each token; whatsapp = digits with country code, e.g. '919876543210'
 document.querySelectorAll('[data-fill]').forEach(el => { el.textContent = COMPANY[el.dataset.fill]; });
 { const wa = document.querySelector('[data-wa]'); wa.href = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent('Hi Portlance Exports, I would like to request an export quote.')}`; wa.hidden = false; }
 document.getElementById('spec-print').addEventListener('click', () => { document.body.classList.add('print-spec'); print(); document.body.classList.remove('print-spec'); });
