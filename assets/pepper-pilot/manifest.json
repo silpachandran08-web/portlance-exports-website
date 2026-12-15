@@ -7,15 +7,15 @@
   "duration": 6,
   "source": "Offline rendered botanical animation; time compressed.",
   "desktop": {
-    "width": 1280,
-    "height": 800,
-    "count": 144,
+    "width": 1088,
+    "height": 680,
+    "count": 72,
     "pattern": "desktop/frame-{index}.webp"
   },
   "mobile": {
-    "width": 720,
-    "height": 1280,
-    "count": 144,
+    "width": 612,
+    "height": 1088,
+    "count": 72,
     "pattern": "mobile/frame-{index}.webp"
   }
 }

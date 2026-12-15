@@ -10,6 +10,7 @@
   const beats = [...flight.querySelectorAll('[data-beat]')];
   const replay = flight.querySelector('.pilot-replay');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const lite = (c => !!c && (c.saveData || /2g|3g/.test(c.effectiveType || '')))(navigator.connection); // data saver or a slow link: keep the still photos
   const portrait = matchMedia('(max-width: 700px)');
   const base = new URL('assets/pepper-pilot/', document.baseURI);
   const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
@@ -232,6 +233,7 @@
     resetStatic();
     state.failed = false;
     if (motion.matches) { state.mode = 'reduced-motion'; usePoster(manifest.poster); return; }
+    if (lite) { state.mode = 'lite'; usePoster(manifest.poster); return; }
     const mobile = portrait.matches;
     const spec = mobile ? manifest.mobile : manifest.desktop;
     if (!valid(spec)) { state.failed = true; usePoster(manifest.poster); return; }

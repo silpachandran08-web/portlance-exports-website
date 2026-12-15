@@ -6,6 +6,7 @@
   'use strict';
   const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const lite = (c => !!c && (c.saveData || /2g|3g/.test(c.effectiveType || '')))(navigator.connection); // data saver or a slow link: keep the still photos
   const portrait = matchMedia('(max-width:700px)');
   const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
   const smooth = n => n * n * (3 - 2 * n);
@@ -48,7 +49,7 @@
     mark.after(layer);
     root.classList.add('v4-waves-on');
 
-    let dims = { desktop: [1280, 800], mobile: [720, 1280] };
+    let dims = { desktop: [1088, 680], mobile: [612, 1088] };
     fetch(new URL('assets/pepper-pilot/manifest.json', document.baseURI)).then(r => r.json()).then(m => {
       if (m.desktop) dims.desktop = [m.desktop.width, m.desktop.height];
       if (m.mobile) dims.mobile = [m.mobile.width, m.mobile.height];
@@ -187,7 +188,7 @@
   }
 
   async function initWorld() {
-    if (!world || motion.matches) return;
+    if (!world || motion.matches || lite) return;
     const stage = world.querySelector('.world-stage');
     const canvas = world.querySelector('.world-canvas');
     const ctx = canvas.getContext('2d', { alpha: false });
@@ -311,5 +312,9 @@
 
   motion.addEventListener('change', () => location.reload());
   try { initWaves(); } finally { /* waves are decoration: never block the world */ }
-  initWorld().catch(e => console.warn('world player', e)).finally(done);
+  const startWorld = () => initWorld().catch(e => console.warn('world player', e)).finally(done);
+  if (world && 'IntersectionObserver' in window) { // load the world frames only once the reader is within a couple of screens of it
+    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); startWorld(); } }, { rootMargin: '200% 0px' });
+    addEventListener('scroll', () => near.observe(world), { once: true, passive: true }); // the hero is short until its player starts, so measure only once the reader moves
+  } else startWorld();
 })();
