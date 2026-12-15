@@ -1,0 +1,127 @@
+/* Home: one fixed stage, a continuous flight from the logo to the container. */
+.home{background:var(--ground)}
+.flight{position:relative;height:1150vh;background:var(--ground)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--on-ground)}
+.gl,.stills{position:absolute;inset:0;width:100%;height:100%}
+.stills{display:none}
+.no-gl .stills{display:block}
+.no-gl .gl{display:none}
+.stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.js .gl{opacity:0}
+.js .gl.on{opacity:1;transition:opacity .4s ease}
+.js .gl.now{transition:none}
+.scrim{position:absolute;inset:0;pointer-events:none;opacity:var(--sc,0);background:linear-gradient(90deg,rgba(17,26,21,.82) 0%,rgba(17,26,21,.55) 34%,rgba(17,26,21,0) 64%),linear-gradient(0deg,rgba(17,26,21,.5),rgba(17,26,21,0) 22%)}
+.scrim[data-side="1"]{background:linear-gradient(270deg,rgba(17,26,21,.82) 0%,rgba(17,26,21,.55) 34%,rgba(17,26,21,0) 64%),linear-gradient(0deg,rgba(17,26,21,.5),rgba(17,26,21,0) 22%)}
+.scrim[data-side="0"]{background:linear-gradient(0deg,rgba(17,26,21,.88) 0%,rgba(17,26,21,.6) 38%,rgba(17,26,21,0) 72%)}
+.scrim-l{position:absolute;left:0;top:0;width:var(--lw,0);height:var(--lh,0);transform:translate(var(--lx,0),var(--ly,0));opacity:var(--lo,0);pointer-events:none;--c:17,26,21;background:radial-gradient(closest-side,rgba(var(--c),var(--la,.6)) 0%,rgba(var(--c),var(--la,.6)) 46%,rgba(var(--c),calc(var(--la,.6)*.82)) 58%,rgba(var(--c),calc(var(--la,.6)*.5)) 72%,rgba(var(--c),calc(var(--la,.6)*.2)) 86%,rgba(var(--c),0) 100%)}
+.fps{position:fixed;left:8px;bottom:8px;z-index:99;font:12px/1 ui-monospace,monospace;color:#F3EFE6;background:rgba(0,0,0,.6);padding:4px 6px;border-radius:3px;pointer-events:none}
+.mark.out{opacity:0;transition:opacity .4s ease}
+.mark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mark-ring{fill:none;stroke:var(--on-ground);stroke-width:11}
+.mark-w{fill:var(--on-ground)}
+
+/* copy beats: real text, placed against what is in each photograph */
+.beats{position:absolute;inset:0;pointer-events:none}
+.beat{position:absolute;max-width:30rem}
+.js .beat{opacity:0;will-change:opacity,transform}
+.js .beat.on{pointer-events:auto}
+.beat .label{color:var(--on-ground-soft);margin-bottom:1rem}
+.beat h1{font-size:var(--t-display);line-height:1.02;font-weight:500}
+.beat h2{font-size:var(--t-h2);line-height:1.04}
+.beat h2+p,.beat h1+p{margin-top:1.15rem}
+.beat p{font-size:1.125rem;line-height:1.55;max-width:34ch}
+.beat p.label{font-size:var(--t-label);line-height:1.3;max-width:none}
+.beat .acts{margin-top:1.75rem}
+.beat .kv{margin-top:1.5rem;border-top-color:var(--line-ground);max-width:26rem}
+.beat .kv>div{border-bottom-color:var(--line-ground)}
+.beat .kv dt{color:var(--on-ground-soft)}
+
+.b-hero{--sa:.88;left:var(--gut);bottom:clamp(2rem,8vh,5.5rem);max-width:min(44rem,52vw)}
+.b-hero h1{max-width:15ch}
+.b-lead{left:var(--gut);top:calc(var(--head-h) + 12vh)}
+.b-low{--sa:.72;left:var(--gut);bottom:clamp(2rem,9vh,6rem)}
+.b-right{--sa:.82;right:calc(var(--gut) + 9rem);top:calc(var(--head-h) + 16vh);max-width:27rem}
+.b-wide{--sa:.7;left:var(--gut);bottom:clamp(2rem,8vh,5rem);max-width:34rem}
+.b-peak h2{font-size:clamp(2.6rem,5.2vw,4.6rem)}
+.b-seal{left:var(--gut);bottom:clamp(2rem,10vh,6rem);max-width:28rem}
+.b-seal h2{font-size:clamp(2rem,3.4vw,3rem)}
+
+/* waypoint rail: place names, no numbers */
+.rail{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:grid;gap:.2rem;text-align:right;transition:opacity .4s var(--ease)}
+.rail button{font:500 var(--t-label)/1.2 var(--sans);color:var(--on-ground-soft);background:none;border:0;padding:.45rem 0 .45rem 1rem;cursor:pointer;opacity:.75;transition:color .3s,opacity .3s}
+.rail button:hover{opacity:1;color:var(--on-ground)}
+.rail button[aria-current="step"]{color:var(--on-ground);opacity:1}
+.rail button[aria-current="step"]::after{content:"";display:inline-block;width:1.25rem;height:1px;background:currentColor;margin-left:.6rem;vertical-align:middle}
+.rail.off{opacity:0;pointer-events:none}
+
+/* paper sections after the flight */
+.paper{background:var(--paper);color:var(--ink);position:relative}
+.sec-head{max-width:46rem;margin-bottom:3.5rem}
+.sec-head h2,.terms h2,.enquire h2{font-size:var(--t-h2)}
+.sec-head p{margin-top:1.1rem;color:var(--ink-soft);max-width:52ch}
+.products{padding:clamp(5rem,12vh,9rem) 0 clamp(4rem,9vh,7rem)}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,4rem)}
+.prod-img{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
+.prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.prod:hover .prod-img img{transform:scale(1.025)}
+.prod-body{padding-top:1.5rem}
+.prod h3{font-size:var(--t-h3)}
+.prod h3 a{text-decoration:none}
+.prod h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.prod .bot{font-style:italic;font-family:var(--serif);color:var(--ink-soft);margin-top:.35rem}
+.prod .kv{margin:1.5rem 0}
+.terms{padding:clamp(4rem,9vh,7rem) 0;border-top:1px solid var(--line)}
+.terms-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.terms-grid>div p{margin-top:1.1rem;color:var(--ink-soft);max-width:40ch}
+.sheet{border-top:1px solid var(--ink)}
+.sheet>div{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.sheet dt{font:500 var(--t-label)/1.6 var(--sans);color:var(--ink-soft)}
+.enquire{padding:clamp(5rem,12vh,9rem) 0;background:var(--paper-2)}
+.enq-grid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(2rem,6vw,6rem)}
+.enq-grid h2{max-width:12ch}
+.enq-grid .acts{margin:1.75rem 0 2.5rem}
+.desks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.desks li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.desks span{color:var(--ink-soft)}
+.desks a{text-decoration:none;font-weight:500}
+.desks a:hover{text-decoration:underline}
+
+@media (max-width:860px){
+  .flight{height:1050vh}
+  .beat{left:var(--gut)!important;right:var(--gut)!important;top:auto!important;bottom:calc(1.5rem + env(safe-area-inset-bottom))!important;max-width:none}
+  .beat p{font-size:1.0625rem}
+  .b-hero h1{font-size:clamp(2.3rem,10vw,3rem)}
+  .beat h2{font-size:clamp(1.85rem,8vw,2.4rem)}
+  .b-peak h2{font-size:clamp(2.4rem,11vw,3rem)}
+  .beat .kv>div:not(:first-child){display:none}
+  .rail{display:none}
+  .prod-grid,.terms-grid,.enq-grid{grid-template-columns:1fr}
+  .sheet>div{grid-template-columns:1fr;gap:.2rem}
+}
+
+/* the logo draws itself on arrival */
+.js .mark-ring{stroke-dasharray:453;stroke-dashoffset:453;transform-box:fill-box;transform-origin:center;transform:rotate(-90deg);animation:ringdraw 1.5s var(--ease) .15s forwards}
+.js .mark-w{opacity:0;animation:wavein 1s var(--ease) forwards}
+.js .mark-w:nth-of-type(1){animation-delay:.75s}
+.js .mark-w:nth-of-type(2){animation-delay:.9s}
+.js .mark-w:nth-of-type(3){animation-delay:1.05s}
+.js .b-hero>*{animation:rise .9s var(--ease) both}
+.js .b-hero>:nth-child(1){animation-delay:.5s}
+.js .b-hero>:nth-child(2){animation-delay:.6s}
+.js .b-hero>:nth-child(3){animation-delay:.75s}
+.js .b-hero>:nth-child(4){animation-delay:.9s}
+@keyframes ringdraw{to{stroke-dashoffset:0}}
+@keyframes wavein{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .js .mark-ring{animation:none;stroke-dashoffset:0}
+  .js .mark-w{animation:none;opacity:1}
+  .js .b-hero>*{animation:none}
+}
+
+/* without scripts the flight reads as a plain column of chapters */
+html:not(.js) .flight{height:auto}
+html:not(.js) .stage{position:relative;height:auto;padding:calc(var(--head-h) + 3rem) var(--gut) 4rem}
+html:not(.js) .gl,html:not(.js) .mark,html:not(.js) .rail{display:none}
+html:not(.js) .beats{position:static;display:grid;gap:4rem}
+html:not(.js) .beat{position:static;max-width:40rem}

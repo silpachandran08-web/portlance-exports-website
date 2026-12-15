@@ -1,0 +1,21 @@
+{
+  "fps": 24,
+  "frameStart": 1,
+  "poster": "poster.webp",
+  "mobilePoster": "poster-mobile.webp",
+  "firstFrame": "desktop/frame-0001.webp",
+  "duration": 6,
+  "source": "Offline rendered botanical animation; time compressed.",
+  "desktop": {
+    "width": 1280,
+    "height": 800,
+    "count": 144,
+    "pattern": "desktop/frame-{index}.webp"
+  },
+  "mobile": {
+    "width": 720,
+    "height": 1280,
+    "count": 144,
+    "pattern": "mobile/frame-{index}.webp"
+  }
+}

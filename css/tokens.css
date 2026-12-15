@@ -1,0 +1,36 @@
+/* Portlance design tokens. Fonts: Gambetta + Switzer (Indian Type Foundry, via Fontshare, self-hosted). */
+@font-face{font-family:"Gambetta";src:url(../fonts/gambetta-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Gambetta";src:url(../fonts/gambetta-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Gambetta";src:url(../fonts/gambetta-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Gambetta";src:url(../fonts/gambetta-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Switzer";src:url(../fonts/switzer-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Switzer";src:url(../fonts/switzer-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Switzer";src:url(../fonts/switzer-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
+:root{
+  /* colour: neutral interface, the photographs carry the colour. No accent, no gold. */
+  --ink:#1E2A24;          /* logo evergreen, body text on paper (13:1 on paper) */
+  --ink-soft:#465049;     /* secondary text on paper (7:1) */
+  --paper:#F3EFE6;        /* page ground */
+  --paper-2:#E8E2D5;      /* quiet panels */
+  --ground:#111A15;       /* stage ground, outside the aperture */
+  --on-ground:#F3EFE6;    /* text over the stage */
+  --on-ground-soft:#BCC0B7;
+  --line:rgba(30,42,36,.16);
+  --line-ground:rgba(243,239,230,.22);
+
+  --serif:"Gambetta",Georgia,"Times New Roman",serif;
+  --sans:"Switzer",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --t-display:clamp(2.6rem,5.4vw,4.9rem);
+  --t-h2:clamp(2rem,3.7vw,3.35rem);
+  --t-h3:clamp(1.35rem,1.9vw,1.7rem);
+  --t-body:1.0625rem;
+  --t-small:1rem;
+  --t-label:.8125rem;     /* 13px floor: labels, never tracked caps */
+
+  --wrap:1200px;
+  --gut:clamp(1.25rem,4vw,3rem);
+  --head-h:72px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}

@@ -1,28 +1,5 @@
-// Portlance Exports: header, mobile drawer, grade switcher, gallery, enquiry form
+// Portlance Exports subpages: grade switcher, gallery, enquiry form
 (() => {
-  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
-
-  // header: solid once the page scrolls
-  const head = document.querySelector('.site-head');
-  const solid = () => head && head.classList.toggle('solid', scrollY > 40);
-  addEventListener('scroll', solid, { passive: true }); solid();
-
-  // mobile drawer: solid frosted panel with the quote CTA; Esc, a link or a wider window closes it
-  const menuBtn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
-  if (menuBtn && nav) {
-    const setMenu = open => {
-      menuBtn.setAttribute('aria-expanded', open);
-      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      nav.classList.toggle('open', open); head.classList.toggle('menu-open', open);
-      document.body.classList.toggle('menu-lock', open);
-    };
-    menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-    nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-    addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-    matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
-    document.addEventListener('pl:close-menu', () => setMenu(false));
-  }
-
   // grade switcher (ARIA tabs, arrow keys move between grades)
   document.querySelectorAll('[role="tablist"]').forEach(list => {
     const tabs = [...list.querySelectorAll('[role="tab"]')];

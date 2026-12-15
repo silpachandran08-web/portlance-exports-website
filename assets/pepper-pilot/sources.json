@@ -1,0 +1,27 @@
+{
+  "bark": {
+    "source": "https://polyhaven.com/a/bark_brown_02",
+    "license": "CC0"
+  },
+  "environment": {
+    "source": "https://polyhaven.com/a/forest_slope",
+    "license": "CC0"
+  },
+  "botany": [
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:682369-1/general-information",
+    "https://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200005581"
+  ],
+  "leaf": {
+    "method": "Generated botanical albedo on animated 3D leaf geometry",
+    "original": "production/pepper-pilot/assets/pepper-leaf.png"
+  },
+  "renderer": {
+    "application": "Blender 5.3",
+    "engine": "Cycles",
+    "samples": 24,
+    "frames": 144,
+    "fps": 24,
+    "colour": "AgX",
+    "note": "Illustrated time compression, not footage of a Portlance estate"
+  }
+}

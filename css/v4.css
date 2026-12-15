@@ -1,0 +1,67 @@
+/* index-v4 stage 1: beat b (waves to the tree) over the pilot, then the world beats d, e, f1, f2.
+   Animated properties: transform, translate, opacity only. No gradients, no glow. */
+:root{--v4-ground:#101c15;--v4-gut:var(--pilot-gutter,clamp(1.5rem,5.55vw,6rem))}
+html{scroll-behavior:auto!important}
+
+/* ---- beat b: the three waves leave the mark and land at the trunk base ---- */
+.v4-waves{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.is-cinematic .v4-waves{display:block}
+.v4-wave{position:absolute;left:0;top:0;width:180px;height:176px;overflow:visible;transform-origin:50% 50%;will-change:transform,opacity}
+.v4-wave-path{fill:var(--paper)}
+/* The pilot's own wave fade is replaced by the travelling copies, but only once they exist. */
+.v4-waves-on .pilot-mark-wave{opacity:0}
+
+/* ---- world: one sticky canvas, copy on a flat panel beside it ---- */
+.world{position:relative;z-index:2;background:var(--v4-ground);color:var(--paper)}
+.world-stage{display:none}
+.world-live{background:transparent}
+.world-beat{position:relative}
+.world-still{margin:0}
+.world-still img{display:block;width:100%;height:auto}
+.world-still figcaption{font-size:13px;line-height:1.4;color:#bdc6b9;padding:.6rem 0 0}
+.world-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:0 var(--v4-gut)}
+.world-copy{padding:2.5rem var(--v4-gut) 3.5rem;max-width:40rem}
+.world-label{font-size:13px;line-height:1.4;color:#bdc6b9;margin:0 0 1rem;letter-spacing:0}
+.world-copy h2{font-family:var(--serif);font-size:clamp(2.4rem,3.6vw,3.6rem);font-weight:400;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.world-copy h2+p{font-size:17px;line-height:1.6;color:#d7dccf;margin:1.4rem 0 0;max-width:32ch}
+.world-beat>.world-still:only-of-type{padding:0 var(--v4-gut)}
+
+/* live: the canvas plays and the stills step aside */
+.world-live .world-still,.world-live .world-pair{display:none}
+.world-live .world-stage{display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;visibility:hidden}
+.world-live .world-stage.is-on{visibility:visible}
+.world-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.world-live .world-beats{margin-top:-100vh;margin-top:-100svh;position:relative}
+.world-live .world-beat{height:calc(var(--span,1) * 100svh)}
+/* pinned tail: the last beat (f4 seal) plays to its end before the stage scrolls off */
+.world-live .world-beats::after{content:'';display:block;height:100vh;height:100svh}
+.world-live .world-copy{position:fixed;left:var(--v4-gut);top:26svh;width:min(30rem,34vw);max-width:none;box-sizing:border-box;padding:1.75rem 2rem 2rem;background:rgba(16,28,21,.82);opacity:0;visibility:hidden;pointer-events:none;translate:0 22px;transition:opacity .8s var(--ease),translate .8s var(--ease),visibility 0s .8s}
+.world-live .world-copy.is-in{opacity:1;visibility:visible;translate:0 0;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.world-live.world-overlap{margin-top:-100vh;margin-top:-100svh}
+
+@media(max-width:700px){
+  .world-pair{grid-template-columns:1fr}
+  .world-copy h2{font-size:clamp(2.4rem,10vw,3rem)}
+  .world-live .world-copy{left:var(--v4-gut);right:var(--v4-gut);width:auto;top:auto;bottom:5svh;padding:1.25rem 1.25rem 1.4rem}
+  .world-live .world-copy h2{font-size:clamp(2rem,8.6vw,2.4rem)}
+  .world-live .world-copy h2+p{font-size:16px;margin-top:.8rem;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.world-live .world-copy{transition:none}}
+
+main>.paper:first-of-type{position:relative}
+
+/* ---- shared header: clear over the opening, dark bar over the story, paper bar over the sections below ---- */
+.hd[data-tone="ground"].is-solid{background:rgba(16,28,21,.82)}
+.home section[id],.home h2[id]{scroll-margin-top:var(--head-h)}
+
+/* ---- opening on narrow screens: js/v4.js sizes the ring to the free space above the text ---- */
+@media(max-width:700px){
+  .is-cinematic .pilot-media{clip-path:circle(calc(var(--pilot-radius,16vmin) - var(--ring-cut,0)*1px*var(--pilot-ring-opacity,1)) at 55% calc(27% + var(--ring-dy,0px)*var(--pilot-ring-opacity,1)))}
+  /* the ring and the lines cross the text here, so the text leaves with the ring */
+  .is-cinematic .pilot-intro{opacity:min(var(--beat-opacity,1),var(--pilot-ring-opacity,1))}
+  .pilot-mark{top:calc(27% + var(--ring-dy,0px)*var(--pilot-ring-opacity,1));transform:translate(-50%,-50%) scale(calc(var(--pilot-mark-scale,1) - var(--ring-cut,0)/66.5*var(--pilot-ring-opacity,1)))}
+}
+@media(min-width:481px) and (max-width:700px){
+  .is-cinematic .pilot-intro h1{font-size:min(6rem,15vw)}
+  .pilot-intro .pilot-eyebrow{max-width:none}
+}
