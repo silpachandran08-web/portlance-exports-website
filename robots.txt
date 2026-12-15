@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /product.html
 
-Sitemap: https://portlanceexports.com/sitemap.xml
+Sitemap: https://portlance-exports-website.vercel.app/sitemap.xml
